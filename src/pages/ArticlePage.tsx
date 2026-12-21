@@ -1,0 +1,66 @@
+import { ArrowLeft } from 'lucide-react';
+import { ReadingProgress } from '../components/ReadingProgress';
+import { type ArticleEntry } from '../content/journal';
+
+interface ArticlePageProps {
+  article: ArticleEntry;
+  onNavigate: (path: string) => void;
+}
+
+export function ArticlePage({ article, onNavigate }: ArticlePageProps) {
+  const isBengali = article.language === 'Bengali';
+
+  return (
+    <>
+      <ReadingProgress />
+      <article className="mx-auto max-w-4xl px-6 md:px-10">
+        <div className="pt-10 md:pt-12">
+          <a
+            href="/writing"
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigate('/writing');
+            }}
+            className="inline-flex items-center gap-2 text-xs text-muted transition-colors hover:text-fg"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Back to Writing &amp; Publications</span>
+          </a>
+        </div>
+
+        <header className="border-b border-rule pb-10 pt-8">
+          <p className="text-xs text-muted">
+            {article.language} · {article.category} · {article.publishedDate}
+          </p>
+          <h1
+            className={`mt-4 font-normal text-fg ${
+              isBengali
+                ? 'font-bengali text-4xl leading-snug sm:text-5xl'
+                : 'font-display text-4xl leading-tight sm:text-6xl'
+            }`}
+          >
+            {article.title}
+          </h1>
+          {article.subtitle && (
+            <p className="mt-3 font-reading text-xl italic text-fg-soft">
+              {article.subtitle}
+            </p>
+          )}
+        </header>
+
+        <div className="max-w-[65ch] space-y-6 py-12">
+          {article.paragraphs.map((paragraph, idx) => (
+            <p
+              key={idx}
+              className={`${
+                isBengali ? 'bengali-prose' : 'literary-prose'
+              } ${!isBengali && idx === 0 ? 'literary-dropcap' : ''}`}
+            >
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      </article>
+    </>
+  );
+}

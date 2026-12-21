@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update with your final Cloudflare Pages subdomain or custom domain
+Sitemap: https://aflowingabsurdist.pages.dev/sitemap.xml

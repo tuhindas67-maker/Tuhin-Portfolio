@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Flowing Absurdist — Tuhin Das</title>
+    <meta
+      name="description"
+      content="Personal digital archive of Tuhin Das — mechanical engineer, Bengali and English writer, published author, teacher, founder of O⁶ Atelier, and psychology and philosophy enthusiast."
+    />
+    <meta name="author" content="Tuhin Das" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="A Flowing Absurdist" />
+    <meta property="og:title" content="A Flowing Absurdist — Tuhin Das" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:description" content="An engineer's curiosity, a writer's restlessness, and a perfumer's obsession. Mechanical engineering, published Bengali books, O⁶ Atelier, astronomy, quantum measurement, psychology, and philosophy." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="A Flowing Absurdist — Tuhin Das" />
+    <meta
+      name="twitter:description"
+      content="Personal digital archive of Tuhin Das — mechanical engineer, writer, published author, teacher, and founder of O⁶ Atelier."
+    />
+    <meta name="theme-color" content="#F3F0EC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151315" media="(prefers-color-scheme: dark)" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Bengali:wght@400;500&family=Noto+Serif+Bengali:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('afa-theme');
+          if (stored === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else if (stored === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="application/ld+json" id="site-jsonld">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Tuhin Das",
+        "alternateName": "A Flowing Absurdist",
+        "description": "Mechanical engineer, Bengali and English writer, published author, teacher, founder of O⁶ Atelier, and psychology and philosophy enthusiast.",
+        "sameAs": [
+          "https://www.amazon.com/stores/Tuhin-Das/author/B0GD8N7ZW8/allbooks?ccs_id=3ef40af1-9c6e-412e-b0b6-8e39bf12b86b"
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-bg text-fg antialiased selection:bg-accent/20 selection:text-fg">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

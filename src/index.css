@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bodoni Moda", "Instrument Serif", "Noto Serif Bengali", Georgia, serif;
+  --font-editorial: "Instrument Serif", "Bodoni Moda", "Noto Serif Bengali", Georgia, serif;
+  --font-reading: "EB Garamond", "Noto Serif Bengali", Georgia, Cambria, serif;
+  --font-sans: "DM Sans", "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-bengali: "Noto Serif Bengali", "EB Garamond", Georgia, serif;
+  --font-bengali-sans: "Noto Sans Bengali", "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-bg: var(--theme-bg);
+  --color-surface: var(--theme-surface);
+  --color-surface-alt: var(--theme-surface-alt);
+  --color-fg: var(--theme-text);
+  --color-fg-soft: var(--theme-text-secondary);
+  --color-muted: var(--theme-text-muted);
+  --color-rule: var(--theme-border);
+  --color-accent: var(--theme-accent);
+  --color-accent-soft: var(--theme-accent-soft);
+}
+
+/* PAPER — Light Theme (Porcelain / Ink / Oxblood) */
+:root {
+  color-scheme: light;
+  --theme-bg: #F3F0EC;
+  --theme-surface: #FBF9F6;
+  --theme-surface-alt: #EBE6E4;
+  --theme-text: #211D1F;
+  --theme-text-secondary: #625B5B;
+  --theme-text-muted: #777071;
+  --theme-border: #DCD4D5;
+  --theme-accent: #713746;
+  --theme-accent-soft: #EFE3E5;
+}
+
+/* INK — Dark Theme (Graphite / Ivory / Muted Rose) */
+.dark {
+  color-scheme: dark;
+  --theme-bg: #151315;
+  --theme-surface: #211D20;
+  --theme-surface-alt: #2B252A;
+  --theme-text: #F2ECEB;
+  --theme-text-secondary: #B8ACB1;
+  --theme-text-muted: #93878A;
+  --theme-border: #3B3237;
+  --theme-accent: #D6A2AE;
+  --theme-accent-soft: #2C2126;
+}
+
+@layer base {
+  html {
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    min-height: 100vh;
+    transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--theme-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+.literary-prose {
+  font-family: var(--font-reading);
+  font-size: 1.25rem;
+  line-height: 1.72;
+  color: var(--theme-text);
+}
+
+.literary-prose-soft {
+  font-family: var(--font-reading);
+  font-size: 1.1875rem;
+  line-height: 1.72;
+  color: var(--theme-text-secondary);
+}
+
+.bengali-prose {
+  font-family: var(--font-bengali);
+  font-size: 1.125rem;
+  line-height: 1.98;
+  color: var(--theme-text);
+}
+
+.bengali-quote {
+  font-family: var(--font-bengali);
+  font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+  line-height: 2.02;
+  color: var(--theme-text);
+}
+
+.literary-dropcap::first-letter {
+  font-family: var(--font-display);
+  float: left;
+  font-size: 4rem;
+  line-height: 0.84;
+  padding-right: 0.65rem;
+  padding-top: 0.25rem;
+  font-weight: 400;
+  color: var(--theme-accent);
+}
+
+/* Chapter transition */
+.chapter-enter {
+  animation: chapterFade 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes chapterFade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero typographic reveal */
+.hero-reveal {
+  animation: heroReveal 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-reveal-delay {
+  animation: heroReveal 700ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.hero-reveal-late {
+  animation: heroReveal 700ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* One-time scroll reveal */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Fluid SVG stroke drawing */
+.flow-path {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: drawFlow 2.6s cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
+}
+
+.flow-path-secondary {
+  stroke-dasharray: 1100;
+  stroke-dashoffset: 1100;
+  animation: drawFlow 3s cubic-bezier(0.22, 1, 0.36, 1) 360ms forwards;
+}
+
+@keyframes drawFlow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Subtle atmospheric breath for olfactory/orbital diagrams */
+.orbit-drift {
+  transform-origin: center;
+  animation: gentleRotate 64s linear infinite;
+}
+
+.orbit-drift-reverse {
+  transform-origin: center;
+  animation: gentleRotate 92s linear infinite reverse;
+}
+
+@keyframes gentleRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Minimal link underline */
+.editorial-link {
+  position: relative;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .chapter-enter,
+  .hero-reveal,
+  .hero-reveal-delay,
+  .hero-reveal-late,
+  .flow-path,
+  .flow-path-secondary,
+  .orbit-drift,
+  .orbit-drift-reverse {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

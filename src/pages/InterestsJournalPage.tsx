@@ -1,0 +1,76 @@
+import { EmptyArchiveNotice } from '../components/EmptyArchiveNotice';
+import { SectionHeader } from '../components/SectionHeader';
+import { INTERESTS } from '../content/interests';
+import { EMPTY_JOURNAL_MESSAGE, JOURNAL_ENTRIES } from '../content/journal';
+
+export function InterestsJournalPage() {
+  return (
+    <div className="mx-auto max-w-6xl px-6 md:px-10">
+      <SectionHeader
+        index="07"
+        label="Observation"
+        title="Interests & Journal"
+        subtitle="Things that hold my attention alongside a quiet space reserved for future notes."
+      />
+
+      {/* Curated Editorial Index */}
+      <section className="border-b border-rule py-14">
+        <p className="mb-8 font-mono text-xs text-muted">
+          Things That Hold My Attention
+        </p>
+
+        <div className="divide-y divide-rule border-y border-rule">
+          {INTERESTS.map((topic) => (
+            <article
+              key={topic.index}
+              className="grid gap-4 py-8 md:grid-cols-12 md:items-baseline"
+            >
+              <span className="font-mono text-xs tabular-nums text-muted md:col-span-1">
+                {topic.index}
+              </span>
+              <h2 className="font-display text-3xl font-normal text-fg md:col-span-4">
+                {topic.title}
+              </h2>
+              <p className="max-w-2xl font-reading text-xl leading-relaxed text-fg-soft md:col-span-7">
+                {topic.description}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Journal */}
+      <section className="py-16">
+        <div className="mb-8">
+          <p className="font-mono text-xs text-muted">Journal</p>
+          <h2 className="mt-2 font-display text-3xl font-normal text-fg md:text-4xl">
+            Short notes &amp; observations
+          </h2>
+        </div>
+
+        {JOURNAL_ENTRIES.length > 0 ? (
+          <div className="divide-y divide-rule border-y border-rule">
+            {JOURNAL_ENTRIES.map((entry) => (
+              <article key={entry.id} className="grid gap-4 py-8 md:grid-cols-12">
+                <p className="font-mono text-xs text-muted md:col-span-3">
+                  {entry.date}
+                </p>
+                <div className="md:col-span-9">
+                  <h3 className="font-display text-2xl text-fg">{entry.title}</h3>
+                  <p className="mt-2 max-w-2xl font-reading text-lg leading-relaxed text-fg-soft">
+                    {entry.body}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <EmptyArchiveNotice
+            message={EMPTY_JOURNAL_MESSAGE}
+            guidance="Add future journal entries under JOURNAL_ENTRIES in src/content/journal.ts."
+          />
+        )}
+      </section>
+    </div>
+  );
+}

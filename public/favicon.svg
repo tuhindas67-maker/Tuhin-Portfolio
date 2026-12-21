@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .ring { stroke: #211D1F; }
+    .glyph { fill: #211D1F; }
+    @media (prefers-color-scheme: dark) {
+      .ring { stroke: #F2ECEB; }
+      .glyph { fill: #F2ECEB; }
+    }
+  </style>
+  <!-- Deliberately incomplete monochrome circle (open gap at upper right) -->
+  <path
+    class="ring"
+    d="M 48.2 14.6 A 23 23 0 1 0 54.6 28.4"
+    stroke-width="2.6"
+    stroke-linecap="round"
+  />
+  <text
+    class="glyph"
+    x="32"
+    y="40"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-style="italic"
+    font-size="26"
+  >δ</text>
+</svg>

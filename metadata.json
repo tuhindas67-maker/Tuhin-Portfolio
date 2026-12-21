@@ -1,0 +1,6 @@
+{
+  "name": "A Flowing Absurdist",
+  "description": "Personal digital archive of Tuhin Das — mechanical engineer, Bengali and English writer, published author, teacher, and founder of O⁶ Atelier.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
