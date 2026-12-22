@@ -33,7 +33,7 @@ export const PUBLISHED_BOOKS: PublishedBook[] = [
       'https://store.pothi.com/book/tuhin-das-%E0%A7%A7%E0%A7%AE%E0%A7%AF-%E0%A6%B9%E0%A6%B0%E0%A6%9C/',
     googlePlayUrl:
       'https://play.google.com/store/books/details/Tuhin_Das_%E0%A7%A7%E0%A7%AE_%E0%A7%AF_%E0%A6%B9_%E0%A6%B0_%E0%A6%9C?id=6aoCEgAAQBAJ',
-    coverImageUrl: '',
+    coverImageUrl: '/assets/aistudio/18.9_Hz_Front_Cover_18edcaf7.jpeg',
   },
   {
     slug: 'arigato',
@@ -49,7 +49,7 @@ export const PUBLISHED_BOOKS: PublishedBook[] = [
       'https://store.pothi.com/book/tuhin-das-%E0%A6%86%E0%A6%B0%E0%A6%97%E0%A6%A4/',
     googlePlayUrl:
       'https://play.google.com/store/books/details/Tuhin_Das_%E0%A6%86%E0%A6%B0_%E0%A6%97_%E0%A6%A4?id=JaECEgAAQBAJ',
-    coverImageUrl: '',
+    coverImageUrl: '/assets/aistudio/Arigatow_116774ce.png',
   },
   {
     slug: 'bhatar-somoy',
@@ -65,7 +65,7 @@ export const PUBLISHED_BOOKS: PublishedBook[] = [
       'https://store.pothi.com/book/tuhin-das-%E0%A6%AD%E0%A6%9F%E0%A6%B0-%E0%A6%B8%E0%A6%AE%E0%A6%AF/',
     googlePlayUrl:
       'https://play.google.com/store/books/details/Tuhin_Das_%E0%A6%AD_%E0%A6%9F_%E0%A6%B0_%E0%A6%B8%E0%A6%AE%E0%A6%AF?id=MqgCEgAAQBAJ',
-    coverImageUrl: '',
+    coverImageUrl: '/assets/aistudio/Front_cover_06b6051b.png',
   },
 ];
 

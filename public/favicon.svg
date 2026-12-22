@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <style>
-    .ring { stroke: #211D1F; }
-    .glyph { fill: #211D1F; }
+    .ring { stroke: #292622; }
+    .glyph { fill: #292622; }
     @media (prefers-color-scheme: dark) {
       .ring { stroke: #F2ECEB; }
       .glyph { fill: #F2ECEB; }

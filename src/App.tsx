@@ -9,6 +9,7 @@ import { Header } from './components/Header';
 import { FUTURE_ARTICLES } from './content/journal';
 import { PUBLISHED_BOOKS } from './content/publications';
 import { SITE_META, SITE_URL } from './content/site';
+import { getProjectBySlug } from './data/projects';
 import { normalizePath, parseRoute } from './lib/router';
 import { applySeo } from './lib/seo';
 import { AboutPage } from './pages/AboutPage';
@@ -22,6 +23,7 @@ import { HomePage } from './pages/HomePage';
 import { InterestsJournalPage } from './pages/InterestsJournalPage';
 import { MindMeaningPage } from './pages/MindMeaningPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { WritingPage } from './pages/WritingPage';
 
 function getInitialTheme(): 'light' | 'dark' {
@@ -83,6 +85,8 @@ export default function App() {
     route.page === 'article' && route.slug
       ? FUTURE_ARTICLES.find((item) => item.slug === route.slug)
       : undefined;
+  const activeProject =
+    route.page === 'project' && route.slug ? getProjectBySlug(route.slug) : undefined;
 
   useEffect(() => {
     switch (route.page) {
@@ -105,9 +109,49 @@ export default function App() {
         applySeo({
           title: `Engineering — ${SITE_META.fullTitle}`,
           description:
-            'Mechanical engineering foundations: fluid mechanics, thermodynamics (Brayton, Carnot, reversed Carnot cycles), heat transfer, classical physics, and industrial application work at PPS.',
+            'Mechanical engineering foundations, final-year B.Tech FEM CBN tool wear project, thermodynamics, fluid mechanics, heat transfer, classical physics, and industrial application work at PPS.',
           path: '/engineering',
         });
+        break;
+      case 'project':
+        if (activeProject) {
+          applySeo({
+            title: `${activeProject.shortTitle} — ${SITE_META.fullTitle}`,
+            description: activeProject.tagline,
+            path: `/engineering/projects/${activeProject.slug}`,
+            type: 'article',
+            jsonLd: {
+              '@context': 'https://schema.org',
+              '@type': 'TechArticle',
+              headline: activeProject.title,
+              description: activeProject.abstract,
+              dateCreated: '2025-06',
+              inLanguage: 'en',
+              proficiencyLevel: 'Undergraduate Engineering Thesis',
+              url: `${SITE_URL}/engineering/projects/${activeProject.slug}`,
+              author: {
+                '@type': 'Person',
+                name: SITE_META.owner,
+                affiliation: {
+                  '@type': 'CollegeOrUniversity',
+                  name: 'Regent Education and Research Foundation Group of Institutions (Affiliated to MAKAUT)',
+                },
+              },
+              about: [
+                'Finite Element Method (FEM)',
+                'Cubic Boron Nitride (CBN) Cutting Tools',
+                'AISI 52100 Bearing Steel',
+                'Tool Wear Analysis',
+              ],
+            },
+          });
+        } else {
+          applySeo({
+            title: `Not Found — ${SITE_META.fullTitle}`,
+            description: 'The requested engineering project page could not be found.',
+            path: currentPath,
+          });
+        }
         break;
       case 'writing':
         applySeo({
@@ -223,7 +267,7 @@ export default function App() {
         });
         break;
     }
-  }, [route.page, activeBook, activeArticle, currentPath]);
+  }, [route.page, activeBook, activeArticle, activeProject, currentPath]);
 
   const renderPage = () => {
     switch (route.page) {
@@ -232,7 +276,13 @@ export default function App() {
       case 'about':
         return <AboutPage onNavigate={navigate} />;
       case 'engineering':
-        return <EngineeringPage />;
+        return <EngineeringPage onNavigate={navigate} />;
+      case 'project':
+        return activeProject ? (
+          <ProjectDetailPage project={activeProject} onNavigate={navigate} />
+        ) : (
+          <NotFoundPage onNavigate={navigate} />
+        );
       case 'writing':
         return <WritingPage onNavigate={navigate} />;
       case 'book':

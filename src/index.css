@@ -18,21 +18,23 @@
   --color-muted: var(--theme-text-muted);
   --color-rule: var(--theme-border);
   --color-accent: var(--theme-accent);
+  --color-accent-rose: var(--theme-accent-secondary);
   --color-accent-soft: var(--theme-accent-soft);
 }
 
-/* PAPER — Light Theme (Porcelain / Ink / Oxblood) */
+/* PAPER — Light Theme (Warm Porcelain / Soft Charcoal / Deep Muted Oxblood) */
 :root {
   color-scheme: light;
-  --theme-bg: #F3F0EC;
-  --theme-surface: #FBF9F6;
-  --theme-surface-alt: #EBE6E4;
-  --theme-text: #211D1F;
-  --theme-text-secondary: #625B5B;
-  --theme-text-muted: #777071;
-  --theme-border: #DCD4D5;
-  --theme-accent: #713746;
-  --theme-accent-soft: #EFE3E5;
+  --theme-bg: #F3EFE8;
+  --theme-surface: #FAF8F4;
+  --theme-surface-alt: #EDE7DD;
+  --theme-text: #292622;
+  --theme-text-secondary: #77716A;
+  --theme-text-muted: #77716A;
+  --theme-border: #DED7CC;
+  --theme-accent: #843D46;
+  --theme-accent-secondary: #D9B9B3;
+  --theme-accent-soft: #F3E9E6;
 }
 
 /* INK — Dark Theme (Graphite / Ivory / Muted Rose) */
@@ -46,6 +48,7 @@
   --theme-text-muted: #93878A;
   --theme-border: #3B3237;
   --theme-accent: #D6A2AE;
+  --theme-accent-secondary: #6B4D54;
   --theme-accent-soft: #2C2126;
 }
 

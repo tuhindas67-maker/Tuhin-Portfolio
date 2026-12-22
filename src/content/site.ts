@@ -6,7 +6,7 @@ export const SITE_URL = 'https://aflowingabsurdist.pages.dev';
 
 export const SITE_META = {
   brandName: 'A Flowing Absurdist',
-  brandMark: '🍂',
+  brandMark: '🍁',
   fullTitle: 'A Flowing Absurdist — Tuhin Das',
   owner: 'Tuhin Das',
   defaultDescription:

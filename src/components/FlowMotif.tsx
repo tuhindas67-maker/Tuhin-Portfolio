@@ -16,14 +16,15 @@ export function HeroFlowLine() {
       <path
         d="M -40 124 C 140 124, 210 38, 390 54 C 570 70, 620 144, 820 112 C 980 86, 1080 34, 1240 48"
         stroke="var(--theme-accent)"
-        strokeWidth="1"
-        strokeOpacity="0.5"
+        strokeWidth="1.05"
+        strokeOpacity="0.58"
         className="flow-path"
       />
       <path
         d="M -40 142 C 160 132, 260 66, 460 76 C 650 86, 700 156, 900 122 C 1040 98, 1120 56, 1240 62"
-        stroke="var(--theme-border)"
+        stroke="var(--theme-accent-secondary)"
         strokeWidth="1"
+        strokeOpacity="0.8"
         className="flow-path-secondary"
       />
     </svg>
@@ -184,37 +185,36 @@ export function OlfactoryDiagram() {
 export function TypographicBookCover({ book }: { book: PublishedBook }) {
   if (book.coverImageUrl) {
     return (
-      <div className="aspect-[3/4.2] w-full overflow-hidden border border-rule bg-surface">
+      <div className="aspect-[2/3] w-full overflow-hidden border border-rule bg-surface transition-colors duration-300 group-hover:border-accent/65">
         <img
           src={book.coverImageUrl}
           alt={`${book.title} — ${book.author}`}
           loading="lazy"
-          referrerPolicy="no-referrer"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.015]"
         />
       </div>
     );
   }
 
   return (
-    <div className="relative flex aspect-[3/4.2] w-full flex-col justify-between border border-rule bg-surface p-6 transition-colors duration-300 group-hover:border-accent/60 sm:p-7">
+    <div className="relative flex aspect-[3/4.2] w-full flex-col justify-between border border-rule bg-surface p-6 transition-colors duration-300 group-hover:border-accent/65 sm:p-7">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-3 border border-rule/70"
+        className="pointer-events-none absolute inset-3 border border-accent-rose/60 transition-colors duration-300 group-hover:border-accent/40"
       />
 
       <div className="relative flex items-center justify-between text-[10px] font-mono text-muted">
-        <span>{book.index}</span>
+        <span className="text-accent/85">{book.index}</span>
         <span>{book.language}</span>
       </div>
 
       <div className="relative my-auto py-4 text-center">
-        <h3 className="font-bengali text-3xl font-medium leading-snug text-ink sm:text-[2rem]">
+        <h3 className="font-bengali text-3xl font-medium leading-snug text-fg sm:text-[2rem]">
           {book.title}
         </h3>
         <div
           aria-hidden="true"
-          className="mx-auto my-4 h-px w-8 bg-accent/55"
+          className="mx-auto my-4 h-px w-8 bg-accent/65"
         />
         <p className="font-bengali text-xs leading-relaxed text-fg-soft">
           {book.subtitle}

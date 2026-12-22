@@ -8,6 +8,8 @@ export interface ManuscriptEntry {
   genre?: string;
   description: string;
   editorialNote?: string;
+  /** Optional authentic author cover image path. */
+  coverImageUrl?: string;
 }
 
 /**
@@ -26,6 +28,8 @@ export const UNPUBLISHED_MANUSCRIPTS: ManuscriptEntry[] = [
       'A psychological and philosophical literary work exploring nature, memory, consciousness, scepticism, love and the unknown.',
     editorialNote:
       'Remains unpublished. Selected short excerpts appear below with attribution.',
+    coverImageUrl:
+      '/assets/aistudio/WhatsApp_Image_2026-12-22_at_10.04.33_AM__1__bd901e23.jpeg',
   },
   {
     id: '11-03',
@@ -39,5 +43,7 @@ export const UNPUBLISHED_MANUSCRIPTS: ManuscriptEntry[] = [
       'A fictional psychological horror narrative exploring perception, consciousness, grief, memory, uncertainty and the limits of rational explanation.',
     editorialNote:
       'Characters and clinical events in this manuscript are explicitly fictional.',
+    coverImageUrl:
+      '/assets/aistudio/WhatsApp_Image_2026-12-22_at_10.04.33_AM_c1aa1c68.jpeg',
   },
 ];

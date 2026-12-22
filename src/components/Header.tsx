@@ -61,7 +61,7 @@ export function Header({ currentPath, onNavigate, theme, onToggleTheme }: Header
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-rule bg-bg/95 backdrop-blur-sm transition-colors duration-200">
+      <header className="sticky top-0 z-40 border-b border-rule bg-surface/95 backdrop-blur-sm transition-colors duration-200">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-6 md:px-10">
           {/* LEFT: Unfinished monochrome circular signature + δS = 0 */}
           <a
@@ -94,7 +94,7 @@ export function Header({ currentPath, onNavigate, theme, onToggleTheme }: Header
                   }}
                   data-active={active ? 'true' : 'false'}
                   className={`editorial-link shrink-0 whitespace-nowrap text-[13px] transition-colors ${
-                    active ? 'font-medium text-fg' : 'text-fg-soft hover:text-fg'
+                    active ? 'font-medium text-accent' : 'text-fg-soft hover:text-accent'
                   }`}
                 >
                   {item.label}
@@ -109,7 +109,7 @@ export function Header({ currentPath, onNavigate, theme, onToggleTheme }: Header
                 aria-expanded={moreOpen}
                 aria-haspopup="menu"
                 className={`editorial-link inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[13px] transition-colors ${
-                  isMoreActive || moreOpen ? 'font-medium text-fg' : 'text-fg-soft hover:text-fg'
+                  isMoreActive || moreOpen ? 'font-medium text-accent' : 'text-fg-soft hover:text-accent'
                 }`}
               >
                 <span>More</span>
@@ -125,7 +125,7 @@ export function Header({ currentPath, onNavigate, theme, onToggleTheme }: Header
                 <div
                   role="menu"
                   aria-label="Additional sections"
-                  className="absolute left-1/2 top-full z-50 mt-4 w-72 -translate-x-1/2 border border-rule bg-surface py-2 shadow-sm chapter-enter"
+                  className="absolute left-1/2 top-full z-50 mt-4 w-72 -translate-x-1/2 border border-rule bg-surface py-2 chapter-enter"
                 >
                   {MORE_NAV.map((item) => {
                     const active =
@@ -161,12 +161,12 @@ export function Header({ currentPath, onNavigate, theme, onToggleTheme }: Header
               type="button"
               onClick={onToggleTheme}
               aria-label={`Switch theme. Current theme: ${theme === 'light' ? 'Paper' : 'Ink'}`}
-              className="inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap border border-rule px-3 font-mono text-[10.5px] tracking-[0.14em] transition-colors hover:border-fg/40"
+              className="inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap border border-rule bg-bg px-3 font-mono text-[10.5px] tracking-[0.14em] transition-colors hover:border-accent/60"
             >
               <span
                 className={
                   theme === 'light'
-                    ? 'font-medium text-fg'
+                    ? 'border-b border-accent font-medium text-fg'
                     : 'text-muted opacity-65'
                 }
               >
@@ -178,7 +178,7 @@ export function Header({ currentPath, onNavigate, theme, onToggleTheme }: Header
               <span
                 className={
                   theme === 'dark'
-                    ? 'font-medium text-fg'
+                    ? 'border-b border-accent font-medium text-fg'
                     : 'text-muted opacity-65'
                 }
               >
@@ -269,7 +269,7 @@ export function Header({ currentPath, onNavigate, theme, onToggleTheme }: Header
               <button
                 type="button"
                 onClick={onToggleTheme}
-                className="border border-rule px-3 py-1.5 font-mono text-[10.5px] tracking-[0.14em] text-fg"
+                className="border border-rule bg-surface px-3 py-1.5 font-mono text-[10.5px] tracking-[0.14em] text-fg transition-colors hover:border-accent/60"
               >
                 {theme === 'light' ? 'INK MODE' : 'PAPER MODE'}
               </button>

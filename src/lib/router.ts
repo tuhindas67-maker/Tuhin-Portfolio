@@ -3,6 +3,7 @@ export interface ParsedRoute {
     | 'home'
     | 'about'
     | 'engineering'
+    | 'project'
     | 'writing'
     | 'book'
     | 'article'
@@ -26,6 +27,10 @@ export function parseRoute(pathname: string): ParsedRoute {
   if (path === '/') return { page: 'home' };
   if (path === '/about') return { page: 'about' };
   if (path === '/engineering') return { page: 'engineering' };
+  if (path.startsWith('/engineering/projects/')) {
+    const slug = decodeURIComponent(path.slice('/engineering/projects/'.length));
+    if (slug && !slug.includes('/')) return { page: 'project', slug };
+  }
   if (path === '/writing') return { page: 'writing' };
   if (path.startsWith('/writing/books/')) {
     const slug = decodeURIComponent(path.slice('/writing/books/'.length));

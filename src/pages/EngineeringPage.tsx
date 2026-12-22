@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import { EmptyArchiveNotice } from '../components/EmptyArchiveNotice';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { SectionHeader } from '../components/SectionHeader';
@@ -7,8 +8,13 @@ import {
   ENGINEERING_IDENTITY,
   TECHNICAL_NOTES,
 } from '../content/engineering';
+import { ENGINEERING_PROJECTS } from '../data/projects';
 
-export function EngineeringPage() {
+interface EngineeringPageProps {
+  onNavigate: (path: string) => void;
+}
+
+export function EngineeringPage({ onNavigate }: EngineeringPageProps) {
   return (
     <div className="mx-auto max-w-6xl px-6 md:px-10">
       <SectionHeader
@@ -77,7 +83,7 @@ export function EngineeringPage() {
                 </ul>
 
                 {discipline.highlightedGroup && (
-                  <div className="mt-8 bg-surface-alt/70 p-6">
+                  <div className="mt-8 border border-rule bg-surface p-6">
                     <p className="font-mono text-[11px] text-muted">
                       {discipline.highlightedGroup.title}
                     </p>
@@ -96,6 +102,108 @@ export function EngineeringPage() {
           </ScrollReveal>
         ))}
       </section>
+
+      {/* Academic Projects → Final-Year Project */}
+      <ScrollReveal>
+        <section className="grid gap-8 border-t border-rule py-14 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <span className="font-mono text-xs text-accent">
+              Academic Projects · Final-Year Project
+            </span>
+            <h2 className="mt-2 font-display text-3xl font-normal text-fg md:text-4xl">
+              Academic Research &amp; Coursework
+            </h2>
+            <p className="mt-4 text-xs leading-relaxed text-muted">
+              Documented separately from secondary industrial employment.
+            </p>
+          </div>
+
+          <div className="space-y-8 lg:col-span-8 lg:pl-6">
+            {ENGINEERING_PROJECTS.map((project) => {
+              const previewFigure = project.figures.find(
+                (fig) => fig.id === project.featuredFigureId,
+              );
+              return (
+                <article
+                  key={project.slug}
+                  className="border-y border-rule py-8"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+                    <span className="font-mono text-accent">{project.subCategory}</span>
+                    <span className="font-mono text-muted">{project.status}</span>
+                  </div>
+
+                  <h3 className="mt-3 font-display text-3xl font-normal leading-tight text-fg md:text-[2.15rem]">
+                    <a
+                      href={`/engineering/projects/${project.slug}`}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        onNavigate(`/engineering/projects/${project.slug}`);
+                      }}
+                      className="transition-colors hover:text-accent"
+                    >
+                      {project.title}
+                    </a>
+                  </h3>
+
+                  <p className="mt-4 max-w-2xl font-reading text-lg leading-relaxed text-fg-soft">
+                    {project.tagline}
+                  </p>
+
+                  <dl className="mt-6 grid gap-x-6 gap-y-3 border-t border-rule/70 pt-5 text-xs sm:grid-cols-3">
+                    <div>
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted">
+                        Workpiece / Tool
+                      </dt>
+                      <dd className="mt-1 text-fg">AISI 52100 (60 HRC) · CBN</dd>
+                    </div>
+                    <div>
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted">
+                        Institution
+                      </dt>
+                      <dd className="mt-1 text-fg">RERF (Affiliated to MAKAUT)</dd>
+                    </div>
+                    <div>
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted">
+                        Core Framework
+                      </dt>
+                      <dd className="mt-1 text-fg">Coupled FEM · Archard Wear</dd>
+                    </div>
+                  </dl>
+
+                  {previewFigure && (
+                    <div className="mt-6 max-w-md border border-rule bg-[#FAF8F4] p-2.5">
+                      <img
+                        src={previewFigure.src}
+                        alt={previewFigure.alt}
+                        loading="lazy"
+                        className="max-h-48 w-full object-contain"
+                      />
+                      <p className="mt-1.5 font-mono text-[10px] text-[#77716A]">
+                        {previewFigure.figureNumber} — {previewFigure.classification}
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="mt-7">
+                    <a
+                      href={`/engineering/projects/${project.slug}`}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        onNavigate(`/engineering/projects/${project.slug}`);
+                      }}
+                      className="inline-flex items-center gap-2 bg-fg px-5 py-2.5 text-sm text-bg transition-opacity hover:opacity-85"
+                    >
+                      <span>Read Full Case Study</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      </ScrollReveal>
 
       {/* Section E: Industrial Application Engineering (PPS — Secondary Record) */}
       <ScrollReveal>

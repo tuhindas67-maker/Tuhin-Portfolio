@@ -191,38 +191,54 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
             </p>
           </div>
 
-          <div className="grid gap-12 md:grid-cols-2">
+          <div className="grid gap-12 lg:grid-cols-2">
             {UNPUBLISHED_MANUSCRIPTS.map((ms) => (
-              <article key={ms.id} className="border-t border-rule pt-7">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-                  <span className="font-mono">{ms.label}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="text-accent">Status: {ms.status}</span>
-                  {ms.genre && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span>{ms.genre}</span>
-                    </>
+              <article
+                key={ms.id}
+                className="grid gap-6 border-t border-rule pt-7 sm:grid-cols-[10.5rem_1fr] sm:items-start"
+              >
+                {ms.coverImageUrl && (
+                  <div className="aspect-[2/3] w-40 overflow-hidden border border-rule bg-surface sm:w-full">
+                    <img
+                      src={ms.coverImageUrl}
+                      alt={`${ms.title} — ${ms.author}`}
+                      loading="lazy"
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                )}
+
+                <div>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+                    <span className="font-mono">{ms.label}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-accent">Status: {ms.status}</span>
+                    {ms.genre && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>{ms.genre}</span>
+                      </>
+                    )}
+                  </div>
+
+                  <h3 className="mt-3 font-bengali text-3xl font-medium text-fg sm:text-4xl">
+                    {ms.title}
+                  </h3>
+                  <p className="mt-1.5 font-bengali text-base text-fg-soft">
+                    {ms.subtitle}
+                  </p>
+                  <p className="mt-1 font-bengali text-xs text-muted">{ms.author}</p>
+
+                  <p className="mt-5 font-reading text-lg leading-relaxed text-fg-soft">
+                    {ms.description}
+                  </p>
+
+                  {ms.editorialNote && (
+                    <p className="mt-4 text-xs leading-relaxed text-muted">
+                      {ms.editorialNote}
+                    </p>
                   )}
                 </div>
-
-                <h3 className="mt-3 font-bengali text-3xl font-medium text-fg sm:text-4xl">
-                  {ms.title}
-                </h3>
-                <p className="mt-1.5 font-bengali text-base text-fg-soft">
-                  {ms.subtitle}
-                </p>
-                <p className="mt-1 font-bengali text-xs text-muted">{ms.author}</p>
-
-                <p className="mt-5 font-reading text-lg leading-relaxed text-fg-soft">
-                  {ms.description}
-                </p>
-
-                {ms.editorialNote && (
-                  <p className="mt-4 text-xs leading-relaxed text-muted">
-                    {ms.editorialNote}
-                  </p>
-                )}
               </article>
             ))}
           </div>
