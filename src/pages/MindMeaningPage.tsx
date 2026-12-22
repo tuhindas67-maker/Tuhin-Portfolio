@@ -1,43 +1,58 @@
+import { ChapterPager } from '../components/ChapterPager';
 import { EmptyArchiveNotice } from '../components/EmptyArchiveNotice';
 import { ScrollReveal } from '../components/ScrollReveal';
-import { SectionHeader } from '../components/SectionHeader';
 import { PHILOSOPHY_ESSAYS, PSYCHOLOGY_PHILOSOPHY } from '../content/psychology';
 import { BENGALI_FRAGMENTS, ENGLISH_QUOTATIONS } from '../content/quotations';
 
-export function MindMeaningPage() {
+interface MindMeaningPageProps {
+  onNavigate?: (path: string) => void;
+}
+
+export function MindMeaningPage({ onNavigate }: MindMeaningPageProps) {
   const camus = ENGLISH_QUOTATIONS[0];
   const diaryFragment = BENGALI_FRAGMENTS[1];
 
   return (
-    <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-      <SectionHeader
-        index="06"
-        label="Reflection"
-        title={PSYCHOLOGY_PHILOSOPHY.title}
-        subtitle={PSYCHOLOGY_PHILOSOPHY.subtitle}
-      />
+    <div>
+      {/* Monumental Epigraph Broadsheet Opening */}
+      <section className="border-b border-rule bg-surface">
+        <div className="mx-auto max-w-[1440px] px-5 pb-16 pt-12 sm:px-8 md:pb-24 md:pt-18 lg:px-14">
+          <div className="exhibit-rise flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-muted">
+            <span className="flex items-center gap-3">
+              <span className="text-accent">06</span>
+              <span aria-hidden="true" className="inline-block h-px w-6 bg-accent-rose" />
+              <span>The Inner Index · Reflection</span>
+            </span>
+            <span>{PSYCHOLOGY_PHILOSOPHY.note}</span>
+          </div>
 
-      {/* Essay-driven Opening */}
-      <section className="grid gap-12 border-b border-rule py-16 lg:grid-cols-12">
-        <div className="border border-rule bg-surface p-7 sm:p-8 lg:col-span-4 lg:self-start">
-          <blockquote className="font-display text-3xl italic leading-snug text-fg">
-            “{camus.text}”
-          </blockquote>
-          <p className="mt-3 text-xs text-muted">— {camus.attribution}</p>
+          <h1 className="exhibit-rise-2 mt-6 max-w-4xl font-display text-4xl font-normal leading-[1.06] tracking-tight text-fg sm:text-5xl lg:text-[4.25rem]">
+            {PSYCHOLOGY_PHILOSOPHY.title}
+          </h1>
 
-          <p className="mt-8 border-t border-rule pt-5 text-xs leading-relaxed text-muted">
-            {PSYCHOLOGY_PHILOSOPHY.note}
+          <p className="exhibit-rise-3 mt-5 max-w-2xl font-reading text-xl leading-relaxed text-fg-soft md:text-[1.375rem]">
+            {PSYCHOLOGY_PHILOSOPHY.subtitle}
           </p>
-        </div>
 
-        <div className="max-w-[65ch] space-y-6 lg:col-span-8 lg:pl-10">
+          <figure className="mt-14 border-t border-rule pt-10">
+            <blockquote className="font-display text-3xl italic leading-snug text-fg sm:text-4xl lg:text-5xl">
+              “{camus.text}”
+            </blockquote>
+            <figcaption className="mt-4 font-mono text-xs tracking-[0.12em] text-muted">
+              — {camus.attribution}
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* Quiet Opening Prose */}
+      <section className="mx-auto max-w-3xl px-5 py-16 sm:px-8 md:py-24">
+        <div className="space-y-6">
           {PSYCHOLOGY_PHILOSOPHY.intro.map((paragraph, idx) => (
             <p
               key={paragraph}
               className={
-                idx === 0
-                  ? 'literary-prose literary-dropcap'
-                  : 'literary-prose-soft'
+                idx === 0 ? 'literary-prose literary-dropcap' : 'literary-prose-soft'
               }
             >
               {paragraph}
@@ -46,93 +61,108 @@ export function MindMeaningPage() {
         </div>
       </section>
 
-      {/* Intellectual Orientation */}
+      {/* 3-Column Unboxed Typographic Triad */}
       <ScrollReveal>
-        <section className="border-b border-rule py-16 md:py-20">
-          <p className="mb-8 font-mono text-xs text-muted">
-            Personal Orientation
-          </p>
-          <div className="grid gap-10 md:grid-cols-3">
-            {PSYCHOLOGY_PHILOSOPHY.coordinates.map((coord) => (
-              <div key={coord.label} className="border-t border-rule pt-6">
-                <h2 className="font-display text-3xl font-normal text-fg">
-                  {coord.label}
-                </h2>
-                <p className="mt-3 font-reading text-lg leading-relaxed text-fg-soft">
-                  {coord.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-      </ScrollReveal>
-
-      {/* Recurring Questions in Psychology & Philosophy */}
-      <ScrollReveal>
-        <section className="grid gap-14 border-b border-rule py-16 md:grid-cols-2 md:py-20">
-          <div>
-            <p className="font-mono text-xs text-accent">Psychology</p>
-            <h2 className="mt-2 font-display text-3xl text-fg">
-              Mind &amp; Experience
-            </h2>
-            <ul className="mt-6 space-y-2.5 border-t border-rule pt-6 text-sm text-fg-soft">
-              {PSYCHOLOGY_PHILOSOPHY.themes.psychology.map((item) => (
-                <li key={item} className="flex gap-3">
-                  <span className="font-mono text-xs text-muted">—</span>
-                  <span>{item}</span>
-                </li>
+        <section className="border-y border-rule bg-surface-alt py-16 md:py-20">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+            <p className="mb-10 font-mono text-xs tracking-[0.14em] text-muted">
+              Personal Orientation
+            </p>
+            <div className="grid divide-y divide-rule md:grid-cols-3 md:divide-x md:divide-y-0">
+              {PSYCHOLOGY_PHILOSOPHY.coordinates.map((coord, idx) => (
+                <div
+                  key={coord.label}
+                  className={`py-8 md:py-2 ${
+                    idx === 0 ? 'md:pr-10' : idx === 1 ? 'md:px-10' : 'md:pl-10'
+                  }`}
+                >
+                  <span className="font-mono text-[10.5px] tabular-nums text-accent">
+                    0{idx + 1}
+                  </span>
+                  <h2 className="mt-3 font-display text-3xl font-normal text-fg">
+                    {coord.label}
+                  </h2>
+                  <p className="mt-3 font-reading text-lg leading-relaxed text-fg-soft">
+                    {coord.description}
+                  </p>
+                </div>
               ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="font-mono text-xs text-accent">Philosophy</p>
-            <h2 className="mt-2 font-display text-3xl text-fg">
-              Meaning &amp; Inquiry
-            </h2>
-            <ul className="mt-6 space-y-2.5 border-t border-rule pt-6 text-sm text-fg-soft">
-              {PSYCHOLOGY_PHILOSOPHY.themes.philosophy.map((item) => (
-                <li key={item} className="flex gap-3">
-                  <span className="font-mono text-xs text-muted">—</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+            </div>
           </div>
         </section>
       </ScrollReveal>
 
-      {/* Literary Fragment */}
+      {/* Opposing-Column Psychology & Philosophy Ledger */}
       <ScrollReveal>
-        <section className="border-b border-rule py-16 md:py-20">
-          <blockquote className="bengali-quote max-w-[42ch]">
-            “{diaryFragment.text}”
-          </blockquote>
-          <p className="mt-5 font-bengali text-sm text-muted">
-            — {diaryFragment.source}
-            {diaryFragment.context && (
-              <span className="ml-2 font-sans text-xs">
-                ({diaryFragment.context})
-              </span>
-            )}
-          </p>
+        <section className="border-b border-rule bg-bg py-16 md:py-24">
+          <div className="mx-auto grid max-w-[1440px] divide-y divide-rule px-5 sm:px-8 md:grid-cols-2 md:divide-x md:divide-y-0 lg:px-14">
+            <div className="pb-12 md:pb-0 md:pr-12">
+              <p className="font-mono text-xs text-accent">Psychology</p>
+              <h2 className="mt-2 font-display text-3xl text-fg">
+                Mind &amp; Experience
+              </h2>
+              <ul className="mt-6 space-y-2.5 border-t border-rule pt-6 text-sm text-fg-soft">
+                {PSYCHOLOGY_PHILOSOPHY.themes.psychology.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span className="font-mono text-xs text-muted">—</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="pt-12 md:pl-12 md:pt-0">
+              <p className="font-mono text-xs text-accent">Philosophy</p>
+              <h2 className="mt-2 font-display text-3xl text-fg">
+                Meaning &amp; Inquiry
+              </h2>
+              <ul className="mt-6 space-y-2.5 border-t border-rule pt-6 text-sm text-fg-soft">
+                {PSYCHOLOGY_PHILOSOPHY.themes.philosophy.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span className="font-mono text-xs text-muted">—</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </section>
       </ScrollReveal>
 
-      {/* Essays & Personal Reflections — Distraction-Free Monograph Reading */}
-      <section className="py-16 md:py-20">
-        <p className="mb-10 font-mono text-xs text-muted">Essays &amp; Reflections</p>
-        {PHILOSOPHY_ESSAYS.length > 0 ? (
-          <div className="divide-y divide-rule border-y border-rule">
-            {PHILOSOPHY_ESSAYS.map((essay) => (
-              <article
-                key={essay.slug}
-                id={essay.slug}
-                className="scroll-mt-24 py-14 md:py-20"
-              >
-                <div className="grid gap-12 lg:grid-cols-12">
-                  <header className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
-                    <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
+      {/* Isolated Centered Bengali Diary Fragment */}
+      <ScrollReveal>
+        <section className="border-b border-rule bg-surface py-20 md:py-28">
+          <div className="mx-auto max-w-2xl px-5 text-center sm:px-8">
+            <blockquote className="bengali-quote">“{diaryFragment.text}”</blockquote>
+            <p className="mt-6 font-bengali text-sm text-muted">
+              — {diaryFragment.source}
+              {diaryFragment.context && (
+                <span className="ml-2 font-sans text-xs">
+                  ({diaryFragment.context})
+                </span>
+              )}
+            </p>
+          </div>
+        </section>
+      </ScrollReveal>
+
+      {/* Distraction-Free Centered Essay Reading Room */}
+      <section className="bg-bg py-20 md:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+          <p className="mb-12 text-center font-mono text-xs tracking-[0.16em] text-muted">
+            Essays &amp; Reflections
+          </p>
+
+          {PHILOSOPHY_ESSAYS.length > 0 ? (
+            <div className="space-y-20">
+              {PHILOSOPHY_ESSAYS.map((essay) => (
+                <article
+                  key={essay.slug}
+                  id={essay.slug}
+                  className="mx-auto max-w-[65ch] scroll-mt-24"
+                >
+                  <header className="border-b border-rule pb-10 text-center">
+                    <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-xs text-muted">
                       <span>{essay.date}</span>
                       {essay.language && (
                         <>
@@ -147,16 +177,16 @@ export function MindMeaningPage() {
                         </>
                       )}
                     </div>
-                    <h2 className="mt-4 font-display text-3xl font-normal leading-tight text-fg md:text-4xl">
+                    <h2 className="mt-5 font-display text-3xl font-normal leading-tight text-fg sm:text-4xl md:text-5xl">
                       {essay.title}
                     </h2>
                     <div
                       aria-hidden="true"
-                      className="mt-6 h-px w-12 bg-accent-rose"
+                      className="mx-auto mt-7 h-px w-12 bg-accent-rose"
                     />
                   </header>
 
-                  <div className="max-w-[64ch] space-y-5 lg:col-span-8 lg:pl-10">
+                  <div className="mt-12 space-y-6">
                     {essay.body.map((paragraph, idx) => (
                       <p
                         key={`${essay.slug}-${idx}`}
@@ -166,22 +196,24 @@ export function MindMeaningPage() {
                       </p>
                     ))}
                     {essay.signature && (
-                      <p className="pt-5 font-bengali text-sm text-muted">
+                      <p className="pt-6 text-right font-bengali text-sm text-muted">
                         {essay.signature}
                       </p>
                     )}
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <EmptyArchiveNotice
-            message="Notes will appear here as they are written."
-            guidance="Add reflections under PHILOSOPHY_ESSAYS in src/content/psychology.ts."
-          />
-        )}
+                </article>
+              ))}
+            </div>
+          ) : (
+            <EmptyArchiveNotice
+              message="Notes will appear here as they are written."
+              guidance="Add reflections under PHILOSOPHY_ESSAYS in src/content/psychology.ts."
+            />
+          )}
+        </div>
       </section>
+
+      <ChapterPager currentId="mind-meaning-absurd" onNavigate={onNavigate} />
     </div>
   );
 }

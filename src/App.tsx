@@ -330,17 +330,17 @@ export default function App() {
           <NotFoundPage onNavigate={navigate} />
         );
       case 'atelier':
-        return <AtelierPage />;
+        return <AtelierPage onNavigate={navigate} />;
       case 'science':
-        return <BeyondSyllabusPage />;
+        return <BeyondSyllabusPage onNavigate={navigate} />;
       case 'mind':
-        return <MindMeaningPage />;
+        return <MindMeaningPage onNavigate={navigate} />;
       case 'interests':
-        return <InterestsJournalPage />;
+        return <InterestsJournalPage onNavigate={navigate} />;
       case 'kiki':
         return <KikiMemorialPage onNavigate={navigate} />;
       case 'contact':
-        return <ContactPage />;
+        return <ContactPage onNavigate={navigate} />;
       default:
         return <NotFoundPage onNavigate={navigate} />;
     }

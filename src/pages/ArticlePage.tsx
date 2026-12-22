@@ -1,4 +1,5 @@
 import { ArrowLeft } from 'lucide-react';
+import { ChapterPager } from '../components/ChapterPager';
 import { ReadingProgress } from '../components/ReadingProgress';
 import { type ArticleEntry } from '../content/journal';
 
@@ -61,6 +62,7 @@ export function ArticlePage({ article, onNavigate }: ArticlePageProps) {
           ))}
         </div>
       </article>
+      <ChapterPager currentId="writing" onNavigate={onNavigate} />
     </>
   );
 }

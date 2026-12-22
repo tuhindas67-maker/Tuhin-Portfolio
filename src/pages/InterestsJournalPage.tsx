@@ -1,102 +1,134 @@
+import { ChapterPager } from '../components/ChapterPager';
 import { EmptyArchiveNotice } from '../components/EmptyArchiveNotice';
 import { ScrollReveal } from '../components/ScrollReveal';
-import { SectionHeader } from '../components/SectionHeader';
 import { INTERESTS } from '../content/interests';
 import { EMPTY_JOURNAL_MESSAGE, JOURNAL_ENTRIES } from '../content/journal';
 
-export function InterestsJournalPage() {
+interface InterestsJournalPageProps {
+  onNavigate?: (path: string) => void;
+}
+
+export function InterestsJournalPage({ onNavigate }: InterestsJournalPageProps) {
   return (
-    <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-      <SectionHeader
-        index="07"
-        label="Observation"
-        title="Interests & Journal"
-        subtitle="Things that hold my attention alongside a quiet space reserved for future notes."
-      />
+    <div>
+      {/* Field Notes Masthead */}
+      <section className="border-b border-rule bg-bg">
+        <div className="mx-auto max-w-[1440px] px-5 pb-14 pt-12 sm:px-8 md:pb-20 md:pt-18 lg:px-14">
+          <div className="exhibit-rise flex items-center gap-3 font-mono text-xs text-muted">
+            <span className="text-accent">07</span>
+            <span aria-hidden="true" className="inline-block h-px w-6 bg-accent-rose" />
+            <span>The Field Notes · Observation</span>
+          </div>
 
-      {/* Curated Editorial Index */}
-      <section className="border-b border-rule py-16">
-        <p className="mb-8 font-mono text-xs text-muted">
-          Things That Hold My Attention
-        </p>
+          <h1 className="exhibit-rise-2 mt-6 font-display text-4xl font-normal leading-[1.06] tracking-tight text-fg sm:text-5xl lg:text-[4.25rem]">
+            Interests &amp; Journal
+          </h1>
 
-        <div className="divide-y divide-rule border-y border-rule">
-          {INTERESTS.map((topic) => (
-            <article
-              key={topic.index}
-              className="grid gap-4 py-9 md:grid-cols-12 md:items-baseline"
-            >
-              <span className="font-mono text-xs tabular-nums text-accent md:col-span-1">
-                {topic.index}
-              </span>
-              <h2 className="font-display text-3xl font-normal text-fg md:col-span-4">
-                {topic.title}
-              </h2>
-              <p className="max-w-2xl font-reading text-xl leading-relaxed text-fg-soft md:col-span-7">
-                {topic.description}
-              </p>
-            </article>
-          ))}
+          <p className="exhibit-rise-3 mt-6 max-w-2xl font-reading text-xl leading-relaxed text-fg-soft md:text-[1.375rem]">
+            Things that hold my attention alongside a quiet space reserved for future notes.
+          </p>
         </div>
       </section>
 
-      {/* Journal */}
-      <ScrollReveal>
-        <section className="py-16 md:py-20">
-          <div className="mb-10">
-            <p className="font-mono text-xs text-accent">Journal</p>
-            <h2 className="mt-2 font-display text-3xl font-normal text-fg md:text-4xl">
-              Short notes &amp; observations
-            </h2>
-          </div>
+      {/* 2×3 Hairline Contact Matrix */}
+      <section className="border-b border-rule bg-surface">
+        <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-14">
+          <p className="mb-8 font-mono text-xs tracking-[0.14em] text-muted">
+            Things That Hold My Attention
+          </p>
 
-          {JOURNAL_ENTRIES.length > 0 ? (
-            <div className="divide-y divide-rule border-y border-rule">
-              {JOURNAL_ENTRIES.map((entry) => (
-                <article
-                  key={entry.id}
-                  id={entry.id}
-                  className="grid scroll-mt-24 gap-8 py-12 md:grid-cols-12 md:py-16"
-                >
-                  <div className="md:sticky md:top-24 md:col-span-4 md:self-start">
-                    <p className="font-mono text-xs text-muted">{entry.date}</p>
-                    {entry.category && (
-                      <p className="mt-2 text-xs text-accent">{entry.category}</p>
-                    )}
-                    <div aria-hidden="true" className="mt-5 h-px w-10 bg-accent-rose" />
-                  </div>
-                  <div className="max-w-[62ch] border border-rule bg-surface p-7 sm:p-10 md:col-span-8">
-                    <h3 className="font-display text-3xl font-normal text-fg">
-                      {entry.title}
-                    </h3>
-                    <div className="mt-6 space-y-4">
-                      {entry.paragraphs ? (
-                        entry.paragraphs.map((paragraph, idx) => (
-                          <p
-                            key={`${entry.id}-${idx}`}
-                            className="font-reading text-[1.1875rem] leading-[1.8] text-fg-soft"
-                          >
-                            {paragraph}
-                          </p>
-                        ))
-                      ) : (
-                        <p className="font-reading text-lg leading-relaxed text-fg-soft">
-                          {entry.body}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              ))}
+          <div className="grid border-y border-rule sm:grid-cols-2 lg:grid-cols-3">
+            {INTERESTS.map((topic, idx) => (
+              <article
+                key={topic.index}
+                className={`flex flex-col justify-between p-7 transition-colors hover:bg-bg/70 sm:p-9 ${
+                  idx % 2 === 0 ? 'sm:border-r sm:border-rule' : ''
+                } ${idx % 3 !== 2 ? 'lg:border-r lg:border-rule' : 'lg:border-r-0'} border-b border-rule`}
+              >
+                <span className="font-mono text-xs tabular-nums text-accent">
+                  {topic.index}
+                </span>
+                <div className="mt-8">
+                  <h2 className="font-display text-3xl font-normal text-fg">
+                    {topic.title}
+                  </h2>
+                  <p className="mt-3 font-reading text-lg leading-relaxed text-fg-soft">
+                    {topic.description}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Journal — Pinned Loose-Leaf Folio on Tonal Desk */}
+      <ScrollReveal>
+        <section className="bg-surface-alt py-16 md:py-24">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+            <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="font-mono text-xs text-accent">Journal</p>
+                <h2 className="mt-2 font-display text-3xl font-normal text-fg md:text-4xl">
+                  Short notes &amp; observations
+                </h2>
+              </div>
+              <p className="font-mono text-[11px] text-muted">
+                Chronological loose-leaf archive
+              </p>
             </div>
-          ) : (
-            <EmptyArchiveNotice
-              message={EMPTY_JOURNAL_MESSAGE}
-              guidance="Add future journal entries under JOURNAL_ENTRIES in src/content/journal.ts."
-            />
-          )}
+
+            {JOURNAL_ENTRIES.length > 0 ? (
+              <div className="space-y-12">
+                {JOURNAL_ENTRIES.map((entry) => (
+                  <article
+                    key={entry.id}
+                    id={entry.id}
+                    className="grid scroll-mt-24 gap-8 lg:grid-cols-12 lg:items-start"
+                  >
+                    <div className="lg:sticky lg:top-24 lg:col-span-3">
+                      <p className="font-mono text-xs text-muted">{entry.date}</p>
+                      {entry.category && (
+                        <p className="mt-2 text-xs text-accent">{entry.category}</p>
+                      )}
+                      <div aria-hidden="true" className="mt-5 h-px w-10 bg-accent-rose" />
+                    </div>
+
+                    <div className="border border-rule bg-surface p-7 sm:p-12 lg:col-span-9">
+                      <h3 className="font-display text-3xl font-normal text-fg sm:text-4xl">
+                        {entry.title}
+                      </h3>
+                      <div className="mt-8 max-w-[62ch] space-y-5">
+                        {entry.paragraphs ? (
+                          entry.paragraphs.map((paragraph, idx) => (
+                            <p
+                              key={`${entry.id}-${idx}`}
+                              className="font-reading text-[1.1875rem] leading-[1.82] text-fg-soft"
+                            >
+                              {paragraph}
+                            </p>
+                          ))
+                        ) : (
+                          <p className="font-reading text-lg leading-relaxed text-fg-soft">
+                            {entry.body}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <EmptyArchiveNotice
+                message={EMPTY_JOURNAL_MESSAGE}
+                guidance="Add future journal entries under JOURNAL_ENTRIES in src/content/journal.ts."
+              />
+            )}
+          </div>
         </section>
       </ScrollReveal>
+
+      <ChapterPager currentId="interests-journal" onNavigate={onNavigate} />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, ChevronDown, ChevronUp, Maximize2, X } from 'lucide-react';
+import { ChapterPager } from '../components/ChapterPager';
 import { ReadingProgress } from '../components/ReadingProgress';
 import { ScrollReveal } from '../components/ScrollReveal';
 import type { EngineeringProject, ProjectFigure } from '../data/projects';
@@ -36,33 +37,34 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
   }, [lightboxFigure]);
 
   return (
-    <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+    <div>
       <ReadingProgress />
 
-      {/* Breadcrumb / Back Navigation */}
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-10 md:pt-12">
-        <a
-          href="/engineering"
-          onClick={(event) => {
-            event.preventDefault();
-            onNavigate('/engineering');
-          }}
-          className="inline-flex items-center gap-2 text-xs text-muted transition-colors hover:text-fg"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Back to Engineering</span>
-        </a>
-        <p className="font-mono text-[11px] text-muted">
-          {project.category} · {project.subCategory}
-        </p>
-      </div>
+      {/* Drafting-Grid Research Cover Sheet */}
+      <header className="drafting-grid border-b border-rule bg-surface">
+        <div className="mx-auto max-w-[1440px] px-5 pb-12 pt-10 sm:px-8 md:pb-16 md:pt-12 lg:px-14">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <a
+              href="/engineering"
+              onClick={(event) => {
+                event.preventDefault();
+                onNavigate('/engineering');
+              }}
+              className="inline-flex min-h-[40px] items-center gap-2 text-xs text-muted transition-colors hover:text-fg"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Back to Engineering</span>
+            </a>
+            <p className="font-mono text-[11px] text-muted">
+              {project.category} · {project.subCategory}
+            </p>
+          </div>
 
-      {/* Publication Header */}
-      <header className="border-b border-rule pb-12 pt-10 hero-reveal md:pb-16 md:pt-14">
-        <p className="font-mono text-xs text-accent">{project.status}</p>
-        <h1 className="mt-4 max-w-4xl font-display text-3xl font-normal leading-[1.12] tracking-tight text-fg sm:text-5xl lg:text-[3.4rem]">
-          {project.title}
-        </h1>
+          <div className="pt-8 hero-reveal md:pt-12">
+            <p className="font-mono text-xs text-accent">{project.status}</p>
+            <h1 className="mt-4 max-w-4xl font-display text-3xl font-normal leading-[1.12] tracking-tight text-fg sm:text-5xl lg:text-[3.4rem]">
+              {project.title}
+            </h1>
         <p className="mt-6 max-w-3xl font-reading text-xl leading-relaxed text-fg-soft md:text-[1.35rem]">
           {project.tagline}
         </p>
@@ -93,9 +95,12 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
               {item.label}
             </a>
           ))}
-        </nav>
+          </nav>
+          </div>
+        </div>
       </header>
 
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
       {/* 01 — Overview & Abstract */}
       <section id="overview" className="grid gap-8 border-b border-rule py-14 lg:grid-cols-12">
         <div className="lg:col-span-4">
@@ -989,6 +994,9 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
           </div>
         </div>
       )}
+      </div>
+
+      <ChapterPager currentId="engineering" onNavigate={onNavigate} />
     </div>
   );
 }

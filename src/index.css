@@ -308,6 +308,125 @@
   scrollbar-width: none;
 }
 
+/* ============================================================
+   EXHIBITION ARCHITECTURE & 5-TIER MOTION SYSTEM
+   (Typography & colour tokens above remain strictly locked)
+   ============================================================ */
+
+/* Subtle drafting-paper hairline texture for Engineering workshop */
+.drafting-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--theme-border) 38%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--theme-border) 38%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Tier 1: Opening poster choreography (compositor-only) */
+.exhibit-rise {
+  animation: exhibitRise 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.exhibit-rise-2 {
+  animation: exhibitRise 680ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
+}
+
+.exhibit-rise-3 {
+  animation: exhibitRise 720ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+@keyframes exhibitRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Tier 2: Full-viewport directory overlay & dynamic preview stage */
+.overlay-curtain {
+  animation: overlayCurtain 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes overlayCurtain {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.stage-plate-in {
+  animation: stagePlateIn 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes stagePlateIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Tier 3: Museum plate hover shift (compositor-only) */
+.plate-hover {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.plate-hover:hover {
+  transform: translate3d(0, -4px, 0);
+}
+
+/* Mobile inline accordion expansion (grid-rows transition for zero reflow jitter) */
+.accordion-shell {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-shell[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Tier 5: Quiet personal memorial entrance (no movement, hush only) */
+.memorial-still {
+  animation: memorialStill 650ms ease-out both;
+}
+
+@keyframes memorialStill {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Inverted polarity surface helper for safe SVG stroke inheritance */
+.polarity-inverted {
+  --diagram-line: color-mix(in srgb, var(--theme-bg) 28%, transparent);
+  --diagram-text: var(--theme-bg);
+  --diagram-muted: color-mix(in srgb, var(--theme-bg) 68%, transparent);
+  --diagram-accent: var(--theme-accent-secondary);
+}
+
+.dark .polarity-inverted {
+  --diagram-accent: var(--theme-accent);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -322,7 +441,13 @@
   .orbit-drift-reverse,
   .archive-preview-panel,
   .panel-settle,
-  .rule-draw {
+  .rule-draw,
+  .exhibit-rise,
+  .exhibit-rise-2,
+  .exhibit-rise-3,
+  .overlay-curtain,
+  .stage-plate-in,
+  .memorial-still {
     animation: none !important;
     stroke-dashoffset: 0 !important;
     opacity: 1 !important;
@@ -333,7 +458,9 @@
     transform: none !important;
     transition: none !important;
   }
-  .index-row-shift {
+  .index-row-shift,
+  .plate-hover,
+  .accordion-shell {
     transition: none !important;
     transform: none !important;
   }

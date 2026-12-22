@@ -6,7 +6,7 @@ interface NotFoundPageProps {
 
 export function NotFoundPage({ onNavigate }: NotFoundPageProps) {
   return (
-    <div className="mx-auto flex min-h-[60vh] max-w-7xl flex-col justify-center px-5 py-20 sm:px-8 lg:px-12">
+    <div className="mx-auto flex min-h-[60vh] max-w-[1440px] flex-col justify-center px-5 py-20 sm:px-8 lg:px-14">
       <p className="font-mono text-xs tabular-nums text-accent">404</p>
       <h1 className="mt-4 max-w-xl font-display text-4xl font-normal text-fg sm:text-5xl">
         This chapter does not exist.
