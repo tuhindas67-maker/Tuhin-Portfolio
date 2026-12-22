@@ -11,7 +11,11 @@ import {
   PUBLISHED_BOOKS,
   WRITING_INTERESTS,
 } from '../content/publications';
-import { BENGALI_FRAGMENTS } from '../content/quotations';
+import {
+  BENGALI_FRAGMENTS,
+  READING_NOTES,
+  STANDALONE_PROSE_FRAGMENTS,
+} from '../content/quotations';
 
 interface WritingPageProps {
   onNavigate: (path: string) => void;
@@ -275,6 +279,86 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
                         ({fragment.context})
                       </span>
                     )}
+                  </figcaption>
+                </div>
+              </figure>
+            ))}
+          </div>
+        </section>
+      </ScrollReveal>
+
+      {/* Standalone Prose Fragments */}
+      <ScrollReveal>
+        <section className="border-b border-rule py-16">
+          <div className="mb-12">
+            <p className="font-mono text-xs text-accent">Independent Writing</p>
+            <h2 className="mt-2 font-display text-3xl font-normal text-fg md:text-4xl">
+              Prose Fragments
+            </h2>
+          </div>
+
+          <div className="space-y-14">
+            {STANDALONE_PROSE_FRAGMENTS.map((piece) => (
+              <article
+                key={piece.id}
+                id={piece.id}
+                className="grid scroll-mt-24 gap-6 border-t border-rule pt-10 md:grid-cols-12"
+              >
+                <div className="md:col-span-3">
+                  <p className="font-mono text-xs text-muted">{piece.category}</p>
+                  <h3 className="mt-2 font-display text-2xl font-normal text-fg">
+                    {piece.label}
+                  </h3>
+                  <p className="mt-1 text-xs text-muted">{piece.language}</p>
+                </div>
+                <div className="max-w-[46ch] space-y-5 md:col-span-9">
+                  {piece.paragraphs.map((paragraph, idx) => (
+                    <p key={`${piece.id}-${idx}`} className="bengali-prose">
+                      {paragraph}
+                    </p>
+                  ))}
+                  {piece.signature && (
+                    <p className="pt-2 font-bengali text-sm text-muted">
+                      {piece.signature}
+                    </p>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      </ScrollReveal>
+
+      {/* Reading Notes (Passages by Other Writers) */}
+      <ScrollReveal>
+        <section className="border-b border-rule py-16">
+          <div className="mb-12">
+            <p className="font-mono text-xs text-muted">Kept While Reading</p>
+            <h2 className="mt-2 font-display text-3xl font-normal text-fg md:text-4xl">
+              Reading Notes
+            </h2>
+          </div>
+
+          <div className="space-y-14">
+            {READING_NOTES.map((note) => (
+              <figure
+                key={note.id}
+                id={`reading-note-${note.id}`}
+                className="grid scroll-mt-24 gap-6 border-t border-rule pt-10 md:grid-cols-12"
+              >
+                <div className="font-mono text-xs text-muted md:col-span-3">
+                  Saved Passage
+                </div>
+                <div className="md:col-span-9">
+                  <blockquote className="max-w-[54ch] space-y-2.5 font-reading text-xl leading-relaxed text-fg sm:text-[1.3125rem]">
+                    {note.lines.map((line, idx) => (
+                      <p key={`${note.id}-${idx}`}>
+                        {idx === 0 ? `“${line}` : idx === note.lines.length - 1 ? `${line}”` : line}
+                      </p>
+                    ))}
+                  </blockquote>
+                  <figcaption className="mt-6 text-sm text-muted">
+                    • {note.attribution}
                   </figcaption>
                 </div>
               </figure>

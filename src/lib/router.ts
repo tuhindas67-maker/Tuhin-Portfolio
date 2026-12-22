@@ -11,6 +11,7 @@ export interface ParsedRoute {
     | 'science'
     | 'mind'
     | 'interests'
+    | 'kiki'
     | 'contact'
     | 'not-found';
   slug?: string;
@@ -44,6 +45,7 @@ export function parseRoute(pathname: string): ParsedRoute {
   if (path === '/beyond-the-syllabus') return { page: 'science' };
   if (path === '/mind-meaning-absurd') return { page: 'mind' };
   if (path === '/interests-journal') return { page: 'interests' };
+  if (path === '/personal-archive/kiki-a-bond-unbroken') return { page: 'kiki' };
   if (path === '/contact') return { page: 'contact' };
 
   return { page: 'not-found' };

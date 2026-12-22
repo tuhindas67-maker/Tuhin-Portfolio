@@ -119,16 +119,59 @@ export function MindMeaningPage() {
         </section>
       </ScrollReveal>
 
-      {/* Future Essays */}
+      {/* Essays & Personal Reflections */}
       <section className="py-16">
-        <p className="mb-6 font-mono text-xs text-muted">Essays &amp; Reflections</p>
+        <p className="mb-8 font-mono text-xs text-muted">Essays &amp; Reflections</p>
         {PHILOSOPHY_ESSAYS.length > 0 ? (
           <div className="divide-y divide-rule border-y border-rule">
             {PHILOSOPHY_ESSAYS.map((essay) => (
-              <article key={essay.slug} className="py-7">
-                <p className="text-xs text-muted">{essay.date}</p>
-                <h3 className="mt-1.5 font-display text-2xl text-fg">{essay.title}</h3>
-                <p className="mt-2 font-reading text-lg text-fg-soft">{essay.excerpt}</p>
+              <article
+                key={essay.slug}
+                id={essay.slug}
+                className="scroll-mt-24 py-12 md:py-16"
+              >
+                <div className="grid gap-10 lg:grid-cols-12">
+                  <header className="lg:col-span-4">
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
+                      <span>{essay.date}</span>
+                      {essay.language && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{essay.language}</span>
+                        </>
+                      )}
+                      {essay.subtitle && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{essay.subtitle}</span>
+                        </>
+                      )}
+                    </div>
+                    <h2 className="mt-3 font-display text-3xl font-normal leading-tight text-fg md:text-4xl">
+                      {essay.title}
+                    </h2>
+                    <div
+                      aria-hidden="true"
+                      className="mt-6 h-px w-10 bg-accent-rose"
+                    />
+                  </header>
+
+                  <div className="max-w-[65ch] space-y-5 lg:col-span-8 lg:pl-8">
+                    {essay.body.map((paragraph, idx) => (
+                      <p
+                        key={`${essay.slug}-${idx}`}
+                        className="font-reading text-[1.1875rem] leading-[1.8] text-fg-soft"
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
+                    {essay.signature && (
+                      <p className="pt-4 font-bengali text-sm text-muted">
+                        {essay.signature}
+                      </p>
+                    )}
+                  </div>
+                </div>
               </article>
             ))}
           </div>

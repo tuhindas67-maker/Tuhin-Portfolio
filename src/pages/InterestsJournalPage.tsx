@@ -51,15 +51,37 @@ export function InterestsJournalPage() {
         {JOURNAL_ENTRIES.length > 0 ? (
           <div className="divide-y divide-rule border-y border-rule">
             {JOURNAL_ENTRIES.map((entry) => (
-              <article key={entry.id} className="grid gap-4 py-8 md:grid-cols-12">
-                <p className="font-mono text-xs text-muted md:col-span-3">
-                  {entry.date}
-                </p>
-                <div className="md:col-span-9">
-                  <h3 className="font-display text-2xl text-fg">{entry.title}</h3>
-                  <p className="mt-2 max-w-2xl font-reading text-lg leading-relaxed text-fg-soft">
-                    {entry.body}
-                  </p>
+              <article
+                key={entry.id}
+                id={entry.id}
+                className="grid scroll-mt-24 gap-5 py-12 md:grid-cols-12"
+              >
+                <div className="md:col-span-3">
+                  <p className="font-mono text-xs text-muted">{entry.date}</p>
+                  {entry.category && (
+                    <p className="mt-1.5 text-xs text-accent">{entry.category}</p>
+                  )}
+                </div>
+                <div className="max-w-[62ch] md:col-span-9">
+                  <h3 className="font-display text-3xl font-normal text-fg">
+                    {entry.title}
+                  </h3>
+                  <div className="mt-5 space-y-4">
+                    {entry.paragraphs ? (
+                      entry.paragraphs.map((paragraph, idx) => (
+                        <p
+                          key={`${entry.id}-${idx}`}
+                          className="font-reading text-[1.1875rem] leading-[1.78] text-fg-soft"
+                        >
+                          {paragraph}
+                        </p>
+                      ))
+                    ) : (
+                      <p className="font-reading text-lg leading-relaxed text-fg-soft">
+                        {entry.body}
+                      </p>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}

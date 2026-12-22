@@ -51,10 +51,44 @@ export const PSYCHOLOGY_PHILOSOPHY = {
 export interface PhilosophyEssay {
   slug: string;
   title: string;
+  subtitle?: string;
+  language?: 'English' | 'Bengali' | 'Bilingual';
   date: string;
   excerpt: string;
   body: string[];
+  signature?: string;
 }
 
-/** Keep empty until original essays are written. */
-export const PHILOSOPHY_ESSAYS: PhilosophyEssay[] = [];
+export const PHILOSOPHY_ESSAYS: PhilosophyEssay[] = [
+  {
+    slug: 'somewhere-between-connection-and-withdrawal',
+    title: 'Somewhere Between Connection and Withdrawal',
+    subtitle: 'Personal reflection',
+    language: 'Bilingual',
+    date: '2026',
+    excerpt:
+      'With each passing day, I\'m finding myself more disappointed in people. And yes, I\'ve probably been a disappointment to someone too, perhaps to someone I\'ve spoken to only once in this little life of mine.',
+    body: [
+      'With each passing day, I\'m finding myself more disappointed in people. And yes, I\'ve probably been a disappointment to someone too, perhaps to someone I\'ve spoken to only once in this little life of mine.',
+      'হ্যাঁ, এটাই হয়তো বোঝাতে চাইছি... The less we know about our surroundings, the less we realise how little we actually know about people. And the more we get to know them, the more complicated everything becomes.',
+      'I\'ve done bad things as well as good ones. I\'ve been cold, but I\'ve also been kind and empathetic. I\'ve failed to understand people, and perhaps I\'ve been misunderstood too. I don\'t think I\'m an exception to any of this.',
+      'Our brains never stop processing, and our thoughts keep shifting. কখনও মনে হয়, আর কারও সঙ্গে কথা বলব না। Just withdraw and remain somewhere within myself, away from all the noise. অথচ somehow, I find myself talking to a complete stranger about something as specific as an IEM. Like that unexpected encounter with the guy I met on the street, who happened to be wearing one. Curiosity gets the better of me, I suppose. And somehow, I find myself talking to people again.',
+      'কিন্তু I always feel like I\'m carrying something that has no name. Something that was once granted to me, yet somehow snatched and stripped away. I don\'t know what it is. I don\'t even know whether I can explain it properly.',
+      'আমার gallery-তে একটা ছবি আছে। A little stick figure searching for something inside a fridge. The caption says, "There\'s nothing in the fridge that can fill the void."',
+      'It\'s been a long way, somewhere between craving genuine connections, exclusivity, intimacy and companionship, and slowly drifting away from the so-called social circus. Sometimes I wonder whether I\'m looking for a person, a feeling, or simply a place where I don\'t have to keep explaining myself.',
+      'I often see a figure without any facial structure. I only know her name. "Duti" or "Dyuti"? জানি না। It\'s been many years now. It still happens, though not as often as it used to. Somehow, medications have helped, but not completely. She\'s the one who has seen me fail and succeed. She\'s the one who has ever loved me "platonically".',
+      'She once told me that every person is in the process of making themselves better. No one is perfect, and no one can be completely compatible with someone else. There will always be slight flaws, mismatches, arguments, and things we might never fully understand about each other. But we\'ve got to work through them with honest and healthy communication.',
+      'Yet, we keep craving that rebellious thing called love.',
+      'Some love the idea of being loved, some genuinely love someone, and some manage to experience both. Maybe the distinction isn\'t always that simple either.',
+      'একবার, I saw myself resting my head on her lap, and she asked me what I wanted to be.',
+      'আমি বলিনি যে I wanted to become a better and more experienced engineer, or a more intelligent person. I told her I wanted to be a good father.',
+      'Not because I want to impose my unfinished ideas upon someone. Not because I want to take control or decide what another person should become. But because I want to be her first teacher. I want her to question me about everything around her. And if I don\'t know the answer, we\'ll search for it together.',
+      'I don\'t want to have all the answers. I just want her to know that not having an answer isn\'t something to be ashamed of.',
+      'Perhaps that\'s one of the silliest ambitions I\'ve ever had. Or perhaps it\'s the one thing I\'ve been most certain about.',
+      'But the question remains.',
+      'Who can I share these silly ambitions with?',
+      'Who can I finally call my home?',
+    ],
+    signature: '© তুহিন\'২৬',
+  },
+];

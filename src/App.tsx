@@ -21,6 +21,7 @@ import { ContactPage } from './pages/ContactPage';
 import { EngineeringPage } from './pages/EngineeringPage';
 import { HomePage } from './pages/HomePage';
 import { InterestsJournalPage } from './pages/InterestsJournalPage';
+import { KikiMemorialPage } from './pages/KikiMemorialPage';
 import { MindMeaningPage } from './pages/MindMeaningPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
@@ -62,14 +63,38 @@ export default function App() {
   }, []);
 
   const navigate = useCallback((path: string) => {
+    const hashIndex = path.indexOf('#');
+    const hash = hashIndex >= 0 ? path.slice(hashIndex + 1) : '';
     const next = normalizePath(path);
+    const fullTarget = hash ? `${next}#${hash}` : next;
+
+    const scrollToTarget = () => {
+      if (hash) {
+        window.requestAnimationFrame(() => {
+          const el = document.getElementById(hash);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'auto' });
+          }
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    };
+
     if (next === normalizePath(window.location.pathname)) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (hash) {
+        window.history.replaceState({}, '', fullTarget);
+        scrollToTarget();
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
       return;
     }
-    window.history.pushState({}, '', next);
+    window.history.pushState({}, '', fullTarget);
     setCurrentPath(next);
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.setTimeout(scrollToTarget, 60);
   }, []);
 
   const toggleTheme = useCallback(() => {
@@ -252,6 +277,13 @@ export default function App() {
           path: '/interests-journal',
         });
         break;
+      case 'kiki':
+        applySeo({
+          title: `Kiki: A Bond Unbroken — ${SITE_META.fullTitle}`,
+          description: 'In memory of Kiki (March 2023 – August 2023).',
+          path: '/personal-archive/kiki-a-bond-unbroken',
+        });
+        break;
       case 'contact':
         applySeo({
           title: `Contact — ${SITE_META.fullTitle}`,
@@ -305,6 +337,8 @@ export default function App() {
         return <MindMeaningPage />;
       case 'interests':
         return <InterestsJournalPage />;
+      case 'kiki':
+        return <KikiMemorialPage onNavigate={navigate} />;
       case 'contact':
         return <ContactPage />;
       default:

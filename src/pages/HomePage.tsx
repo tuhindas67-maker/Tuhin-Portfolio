@@ -281,6 +281,72 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
         </section>
       </ScrollReveal>
+
+      {/* Personal Archive — Selected Writing Previews */}
+      <ScrollReveal>
+        <section className="border-t border-rule pb-20 pt-14 md:pb-24 md:pt-16">
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <p className="flex items-center gap-2 font-mono text-xs text-muted">
+                <span aria-hidden="true" className="inline-block h-px w-4 bg-accent-rose" />
+                <span>Personal Archive</span>
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-normal text-fg">
+                Selected Writing
+              </h2>
+              <p className="mt-3 max-w-xs font-reading text-base leading-relaxed text-fg-soft">
+                Reflections, a Bengali fragment, a dream entry, and a small page kept in memory.
+              </p>
+            </div>
+
+            <div className="divide-y divide-rule border-y border-rule lg:col-span-8">
+              {[
+                {
+                  meta: 'Personal Reflection · Bilingual',
+                  title: 'Somewhere Between Connection and Withdrawal',
+                  path: '/mind-meaning-absurd#somewhere-between-connection-and-withdrawal',
+                },
+                {
+                  meta: 'Prose Fragment · Bengali',
+                  title: 'Untitled Fragment',
+                  path: '/writing#untitled-fragment',
+                },
+                {
+                  meta: 'Dream Journal',
+                  title: '29th September',
+                  path: '/interests-journal#29th-september',
+                },
+                {
+                  meta: 'In Memory · March 2023 – August 2023',
+                  title: 'Kiki: A Bond Unbroken',
+                  path: '/personal-archive/kiki-a-bond-unbroken',
+                },
+              ].map((entry) => (
+                <a
+                  key={entry.path}
+                  href={entry.path}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onNavigate(entry.path);
+                  }}
+                  className="group flex items-baseline justify-between gap-6 py-5 transition-colors hover:text-accent"
+                >
+                  <div>
+                    <p className="font-mono text-[11px] text-muted">{entry.meta}</p>
+                    <p className="mt-1 font-display text-xl text-fg transition-colors group-hover:text-accent sm:text-2xl">
+                      {entry.title}
+                    </p>
+                  </div>
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 text-muted opacity-50 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      </ScrollReveal>
     </div>
   );
 }
