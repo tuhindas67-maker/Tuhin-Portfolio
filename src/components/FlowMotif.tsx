@@ -185,12 +185,13 @@ export function OlfactoryDiagram() {
 export function TypographicBookCover({ book }: { book: PublishedBook }) {
   if (book.coverImageUrl) {
     return (
-      <div className="aspect-[2/3] w-full overflow-hidden border border-rule bg-surface transition-colors duration-300 group-hover:border-accent/65">
+      <div className="aspect-[2/3] w-full overflow-hidden border border-rule bg-surface p-2 transition-colors duration-300 group-hover:border-accent/65">
         <img
           src={book.coverImageUrl}
           alt={`${book.title} — ${book.author}`}
           loading="lazy"
-          className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+          referrerPolicy="no-referrer"
+          className="h-full w-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
         />
       </div>
     );

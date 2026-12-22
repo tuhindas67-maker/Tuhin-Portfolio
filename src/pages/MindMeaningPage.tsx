@@ -9,7 +9,7 @@ export function MindMeaningPage() {
   const diaryFragment = BENGALI_FRAGMENTS[1];
 
   return (
-    <div className="mx-auto max-w-6xl px-6 md:px-10">
+    <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
       <SectionHeader
         index="06"
         label="Reflection"
@@ -19,18 +19,18 @@ export function MindMeaningPage() {
 
       {/* Essay-driven Opening */}
       <section className="grid gap-12 border-b border-rule py-16 lg:grid-cols-12">
-        <div className="lg:col-span-4">
+        <div className="border border-rule bg-surface p-7 sm:p-8 lg:col-span-4 lg:self-start">
           <blockquote className="font-display text-3xl italic leading-snug text-fg">
             “{camus.text}”
           </blockquote>
           <p className="mt-3 text-xs text-muted">— {camus.attribution}</p>
 
-          <p className="mt-10 border-t border-rule pt-5 text-xs leading-relaxed text-muted">
+          <p className="mt-8 border-t border-rule pt-5 text-xs leading-relaxed text-muted">
             {PSYCHOLOGY_PHILOSOPHY.note}
           </p>
         </div>
 
-        <div className="max-w-[65ch] space-y-6 lg:col-span-8 lg:pl-8">
+        <div className="max-w-[65ch] space-y-6 lg:col-span-8 lg:pl-10">
           {PSYCHOLOGY_PHILOSOPHY.intro.map((paragraph, idx) => (
             <p
               key={paragraph}
@@ -48,11 +48,11 @@ export function MindMeaningPage() {
 
       {/* Intellectual Orientation */}
       <ScrollReveal>
-        <section className="border-b border-rule py-16">
+        <section className="border-b border-rule py-16 md:py-20">
           <p className="mb-8 font-mono text-xs text-muted">
             Personal Orientation
           </p>
-          <div className="grid gap-12 md:grid-cols-3">
+          <div className="grid gap-10 md:grid-cols-3">
             {PSYCHOLOGY_PHILOSOPHY.coordinates.map((coord) => (
               <div key={coord.label} className="border-t border-rule pt-6">
                 <h2 className="font-display text-3xl font-normal text-fg">
@@ -69,7 +69,7 @@ export function MindMeaningPage() {
 
       {/* Recurring Questions in Psychology & Philosophy */}
       <ScrollReveal>
-        <section className="grid gap-14 border-b border-rule py-16 md:grid-cols-2">
+        <section className="grid gap-14 border-b border-rule py-16 md:grid-cols-2 md:py-20">
           <div>
             <p className="font-mono text-xs text-accent">Psychology</p>
             <h2 className="mt-2 font-display text-3xl text-fg">
@@ -104,8 +104,8 @@ export function MindMeaningPage() {
 
       {/* Literary Fragment */}
       <ScrollReveal>
-        <section className="border-b border-rule py-16">
-          <blockquote className="bengali-quote max-w-[40ch]">
+        <section className="border-b border-rule py-16 md:py-20">
+          <blockquote className="bengali-quote max-w-[42ch]">
             “{diaryFragment.text}”
           </blockquote>
           <p className="mt-5 font-bengali text-sm text-muted">
@@ -119,19 +119,19 @@ export function MindMeaningPage() {
         </section>
       </ScrollReveal>
 
-      {/* Essays & Personal Reflections */}
-      <section className="py-16">
-        <p className="mb-8 font-mono text-xs text-muted">Essays &amp; Reflections</p>
+      {/* Essays & Personal Reflections — Distraction-Free Monograph Reading */}
+      <section className="py-16 md:py-20">
+        <p className="mb-10 font-mono text-xs text-muted">Essays &amp; Reflections</p>
         {PHILOSOPHY_ESSAYS.length > 0 ? (
           <div className="divide-y divide-rule border-y border-rule">
             {PHILOSOPHY_ESSAYS.map((essay) => (
               <article
                 key={essay.slug}
                 id={essay.slug}
-                className="scroll-mt-24 py-12 md:py-16"
+                className="scroll-mt-24 py-14 md:py-20"
               >
-                <div className="grid gap-10 lg:grid-cols-12">
-                  <header className="lg:col-span-4">
+                <div className="grid gap-12 lg:grid-cols-12">
+                  <header className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
                     <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
                       <span>{essay.date}</span>
                       {essay.language && (
@@ -147,26 +147,26 @@ export function MindMeaningPage() {
                         </>
                       )}
                     </div>
-                    <h2 className="mt-3 font-display text-3xl font-normal leading-tight text-fg md:text-4xl">
+                    <h2 className="mt-4 font-display text-3xl font-normal leading-tight text-fg md:text-4xl">
                       {essay.title}
                     </h2>
                     <div
                       aria-hidden="true"
-                      className="mt-6 h-px w-10 bg-accent-rose"
+                      className="mt-6 h-px w-12 bg-accent-rose"
                     />
                   </header>
 
-                  <div className="max-w-[65ch] space-y-5 lg:col-span-8 lg:pl-8">
+                  <div className="max-w-[64ch] space-y-5 lg:col-span-8 lg:pl-10">
                     {essay.body.map((paragraph, idx) => (
                       <p
                         key={`${essay.slug}-${idx}`}
-                        className="font-reading text-[1.1875rem] leading-[1.8] text-fg-soft"
+                        className="font-reading text-[1.1875rem] leading-[1.82] text-fg-soft"
                       >
                         {paragraph}
                       </p>
                     ))}
                     {essay.signature && (
-                      <p className="pt-4 font-bengali text-sm text-muted">
+                      <p className="pt-5 font-bengali text-sm text-muted">
                         {essay.signature}
                       </p>
                     )}

@@ -1,47 +1,46 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArchiveIndex } from '../components/ArchiveIndex';
 import { HeroFlowLine, TypographicBookCover } from '../components/FlowMotif';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { ATELIER } from '../content/atelier';
 import { IDENTITY } from '../content/identity';
-import { SECTION_NAV } from '../content/navigation';
 import { PUBLISHED_BOOKS } from '../content/publications';
+import { ENGINEERING_PROJECTS } from '../data/projects';
 
 interface HomePageProps {
   onNavigate: (path: string) => void;
 }
 
 export function HomePage({ onNavigate }: HomePageProps) {
+  const leadBook = PUBLISHED_BOOKS[0];
+  const secondaryBooks = PUBLISHED_BOOKS.slice(1);
+  const featuredProject = ENGINEERING_PROJECTS[0];
+
   return (
-    <div className="mx-auto max-w-6xl px-6 md:px-10">
-      {/* The Opening — Editorial Hero */}
-      <section className="relative pb-16 pt-14 md:pb-24 md:pt-20">
-        <div className="flex flex-col justify-between gap-8 hero-reveal md:flex-row md:items-start">
-          <div>
-            <p className="flex items-center gap-3 font-mono text-xs tracking-[0.2em] text-muted">
-              <span aria-hidden="true" className="inline-block h-px w-6 bg-accent/70" />
-              <span>{IDENTITY.name}</span>
-            </p>
-            <h1 className="mt-4 font-display text-4xl font-normal leading-[1.06] tracking-tight text-fg sm:text-5xl lg:text-[4.25rem]">
+    <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+      {/* The Opening — Editorial Archive Hero */}
+      <section className="relative pb-16 pt-12 md:pb-24 md:pt-16">
+        <div className="flex items-center justify-between gap-6 hero-reveal">
+          <p className="flex items-center gap-3 font-mono text-xs tracking-[0.2em] text-muted">
+            <span aria-hidden="true" className="inline-block h-px w-8 bg-accent/70" />
+            <span>{IDENTITY.name}</span>
+          </p>
+          <div aria-hidden="true" className="hidden items-center gap-2.5 sm:flex">
+            <span className="h-px w-10 bg-rule" />
+            <span className="h-1.5 w-1.5 rotate-45 bg-accent-rose" />
+            <span className="h-px w-6 bg-accent/55" />
+          </div>
+        </div>
+
+        <div className="mt-8 grid gap-10 hero-reveal-delay lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="lg:col-span-8">
+            <h1 className="font-display text-4xl font-normal leading-[1.06] tracking-tight text-fg sm:text-5xl lg:text-[4.25rem]">
               <span className="italic">A Flowing</span> Absurdist.{' '}
               <span aria-hidden="true" className="align-middle text-[0.58em] opacity-90">
                 {IDENTITY.leaf}
               </span>
             </h1>
-          </div>
-
-          <div
-            aria-hidden="true"
-            className="flex items-center gap-2.5 self-start md:self-auto md:pt-8"
-          >
-            <span className="h-px w-10 bg-accent/60" />
-            <span className="h-1.5 w-1.5 rotate-45 bg-accent-rose" />
-            <span className="h-px w-4 bg-rule" />
-          </div>
-        </div>
-
-        <div className="mt-9 grid gap-10 hero-reveal-delay lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="max-w-xl font-reading text-xl leading-relaxed text-fg-soft sm:text-2xl">
+            <p className="mt-6 max-w-2xl font-reading text-xl leading-relaxed text-fg-soft sm:text-2xl">
               {IDENTITY.tagline}
             </p>
             <p className="mt-4 text-xs leading-relaxed text-muted sm:text-sm">
@@ -49,18 +48,22 @@ export function HomePage({ onNavigate }: HomePageProps) {
             </p>
           </div>
 
-          <div className="border-t border-accent-rose/70 pt-6 lg:col-span-5 lg:border-l lg:border-t-0 lg:border-l-accent-rose/70 lg:pl-8 lg:pt-0">
-            <blockquote className="font-display text-2xl italic text-fg sm:text-3xl">
+          <div className="border border-rule bg-surface p-6 sm:p-7 lg:col-span-4">
+            <p className="font-mono text-[10px] tracking-[0.16em] text-muted">
+              Fragment
+            </p>
+            <blockquote className="mt-3 font-display text-2xl italic leading-snug text-fg sm:text-3xl">
               “{IDENTITY.heroFragment.text}”
             </blockquote>
-            <p className="mt-2 font-bengali text-xs text-muted">
+            <div aria-hidden="true" className="my-4 h-px w-8 bg-accent-rose" />
+            <p className="font-bengali text-xs text-muted">
               — {IDENTITY.heroFragment.source}
             </p>
           </div>
         </div>
 
         {/* Continuous fluid-stream SVG line */}
-        <div className="mt-10 md:mt-12">
+        <div className="mt-10 overflow-x-clip md:mt-14">
           <HeroFlowLine />
         </div>
 
@@ -77,7 +80,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               event.preventDefault();
               onNavigate('/about');
             }}
-            className="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm text-fg underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+            className="group inline-flex min-h-[40px] shrink-0 items-center gap-2 whitespace-nowrap text-sm text-fg underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
           >
             <span>Read biography</span>
             <ArrowRight
@@ -88,67 +91,35 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Editorial Directory Overview */}
+      {/* Curated Numbered Index (01–08) with Desktop Visual Preview Stage */}
       <ScrollReveal>
-        <section className="py-12 md:py-16">
-          <div className="border border-rule bg-surface px-6 py-12 md:px-12 md:py-16">
-            <div className="grid gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-4">
-                <p className="flex items-center gap-2.5 font-mono text-xs text-accent">
-                  <span aria-hidden="true" className="inline-block h-px w-4 bg-accent/70" />
-                  <span>Contents</span>
-                </p>
-                <h2 className="mt-3 font-display text-3xl font-normal text-fg md:text-4xl">
-                  Eight open chapters
-                </h2>
-                <p className="mt-4 max-w-xs font-reading text-lg leading-relaxed text-fg-soft">
-                  Engineering, literature, perfumery, astronomy, philosophy, and ordinary curiosity — kept in one quiet publication.
-                </p>
-                <div
-                  aria-hidden="true"
-                  className="mt-8 hidden h-px w-12 bg-accent-rose lg:block"
-                />
-              </div>
-
-              <div className="divide-y divide-rule border-y border-rule lg:col-span-8">
-                {SECTION_NAV.map((item) => (
-                  <a
-                    key={item.id}
-                    href={item.path}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      onNavigate(item.path);
-                    }}
-                    className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 px-2 py-5 transition-colors hover:bg-surface-alt/55 md:grid-cols-[3rem_15rem_1fr_auto] md:gap-6 md:px-3"
-                  >
-                    <span className="font-mono text-xs tabular-nums text-accent/85">
-                      {item.numeral}
-                    </span>
-                    <span className="font-display text-xl text-fg transition-transform duration-200 group-hover:translate-x-1 group-hover:text-accent sm:text-2xl">
-                      {item.label}
-                    </span>
-                    <span className="hidden text-sm leading-relaxed text-muted md:block">
-                      {item.description}
-                    </span>
-                    <ArrowUpRight
-                      className="h-4 w-4 text-muted opacity-45 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent group-hover:opacity-100"
-                      aria-hidden="true"
-                    />
-                  </a>
-                ))}
-              </div>
+        <section className="py-12 md:py-20">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-5">
+            <div>
+              <p className="flex items-center gap-2.5 font-mono text-xs text-accent">
+                <span aria-hidden="true" className="inline-block h-px w-4 bg-accent/70" />
+                <span>Curated Index</span>
+              </p>
+              <h2 className="mt-2.5 font-display text-3xl font-normal text-fg md:text-4xl">
+                Eight open chapters
+              </h2>
             </div>
+            <p className="max-w-sm text-xs leading-relaxed text-muted">
+              Engineering, literature, perfumery, astronomy, philosophy, and ordinary curiosity — kept in one quiet publication.
+            </p>
           </div>
+
+          <ArchiveIndex onNavigate={onNavigate} />
         </section>
       </ScrollReveal>
 
-      {/* Published Writing Preview */}
+      {/* Published Bengali Editions — Asymmetric Gallery Shelf */}
       <ScrollReveal>
         <section className="py-16 md:py-24">
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-rule pb-5">
             <div>
               <p className="flex items-center gap-2 font-mono text-xs text-muted">
-                <span className="text-accent">03</span>
+                <span className="text-accent">02</span>
                 <span aria-hidden="true" className="text-accent-rose">—</span>
                 <span>Published Books</span>
               </p>
@@ -162,44 +133,131 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 event.preventDefault();
                 onNavigate('/writing');
               }}
-              className="text-xs text-muted underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+              className="min-h-[36px] inline-flex items-center text-xs text-muted underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
             >
               View Writing &amp; Publications
             </a>
           </div>
 
-          <div className="mt-12 grid gap-12 sm:grid-cols-3">
-            {PUBLISHED_BOOKS.map((book) => (
+          <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:items-start">
+            {/* Lead Book Plate */}
+            {leadBook && (
               <a
-                key={book.slug}
-                href={`/writing/books/${book.slug}`}
+                href={`/writing/books/${leadBook.slug}`}
                 onClick={(event) => {
                   event.preventDefault();
-                  onNavigate(`/writing/books/${book.slug}`);
+                  onNavigate(`/writing/books/${leadBook.slug}`);
                 }}
-                className="group block"
+                className="group grid gap-6 border border-rule bg-surface p-6 transition-colors duration-300 hover:border-accent/55 sm:grid-cols-12 sm:items-center sm:p-8 lg:col-span-7"
               >
-                <TypographicBookCover book={book} />
-                <p className="mt-5 text-xs text-muted">
-                  {book.genres.join(' · ')}
-                </p>
-                <p className="mt-1 font-bengali text-lg text-fg transition-colors group-hover:text-accent">
-                  {book.title}
-                </p>
+                <div className="sm:col-span-5">
+                  <TypographicBookCover book={leadBook} />
+                </div>
+                <div className="sm:col-span-7 sm:pl-2">
+                  <p className="font-mono text-[11px] text-accent">
+                    Edition {leadBook.index} · {leadBook.language}
+                  </p>
+                  <h3 className="mt-3 font-bengali text-3xl font-medium text-fg transition-colors group-hover:text-accent sm:text-4xl">
+                    {leadBook.title}
+                  </h3>
+                  <p className="mt-1.5 font-bengali text-base text-fg-soft">
+                    {leadBook.subtitle}
+                  </p>
+                  <div aria-hidden="true" className="my-5 h-px w-8 bg-accent-rose" />
+                  <p className="font-reading text-base leading-relaxed text-fg-soft">
+                    {leadBook.description}
+                  </p>
+                  <p className="mt-5 text-xs text-muted">
+                    {leadBook.genres.join(' · ')}
+                  </p>
+                </div>
               </a>
-            ))}
+            )}
+
+            {/* Companion Published Plates */}
+            <div className="grid gap-8 sm:grid-cols-2 lg:col-span-5">
+              {secondaryBooks.map((book) => (
+                <a
+                  key={book.slug}
+                  href={`/writing/books/${book.slug}`}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onNavigate(`/writing/books/${book.slug}`);
+                  }}
+                  className="group block"
+                >
+                  <TypographicBookCover book={book} />
+                  <p className="mt-4 font-mono text-[10.5px] text-muted">
+                    Edition {book.index}
+                  </p>
+                  <p className="mt-1 font-bengali text-xl text-fg transition-colors group-hover:text-accent">
+                    {book.title}
+                  </p>
+                  <p className="mt-1 text-xs text-muted">
+                    {book.genres.join(' · ')}
+                  </p>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
       </ScrollReveal>
 
-      {/* 04 — O⁶ Atelier Independent Perfumery */}
+      {/* Dual Exhibition Spread: B.Tech Engineering Case Study & O⁶ Atelier */}
       <ScrollReveal>
-        <section className="pb-16 pt-6 md:pb-24 md:pt-10">
-          <div className="grid border border-rule bg-surface lg:grid-cols-12">
-            {/* Left: O⁶ Atelier Identity & Editorial Description */}
-            <div className="border-b border-rule bg-accent-soft/50 p-8 md:p-12 lg:col-span-6 lg:border-b-0 lg:border-r">
+        <section className="grid gap-8 pb-16 pt-6 lg:grid-cols-12 lg:items-stretch md:pb-24">
+          {/* Left: Engineering Case Study Preview */}
+          {featuredProject && (
+            <div className="flex flex-col justify-between border border-rule bg-surface p-8 md:p-10 lg:col-span-6">
+              <div>
+                <p className="flex items-center gap-2 font-mono text-xs text-muted">
+                  <span className="text-accent">01</span>
+                  <span aria-hidden="true" className="text-accent-rose">—</span>
+                  <span>Academic Case Study</span>
+                </p>
+                <h2 className="mt-3 font-display text-3xl font-normal leading-tight text-fg md:text-4xl">
+                  {featuredProject.shortTitle}
+                </h2>
+                <p className="mt-3 font-reading text-lg leading-relaxed text-fg-soft">
+                  {featuredProject.tagline}
+                </p>
+              </div>
+
+              <div className="my-8 border border-rule bg-[#FAF8F4] p-3">
+                <img
+                  src="/images/projects/fem-cbn/fig-3-3-thermo-mechanical.png"
+                  alt="Coupled thermo-mechanical analysis figure from B.Tech report"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="mx-auto max-h-56 w-full object-contain"
+                />
+                <p className="mt-2 font-mono text-[10px] text-[#77716A]">
+                  B.Tech Final-Year Report · June 2025 · RERF (Affiliated to MAKAUT)
+                </p>
+              </div>
+
+              <a
+                href={`/engineering/projects/${featuredProject.slug}`}
+                onClick={(event) => {
+                  event.preventDefault();
+                  onNavigate(`/engineering/projects/${featuredProject.slug}`);
+                }}
+                className="group inline-flex min-h-[40px] items-center gap-2 self-start text-sm text-fg underline decoration-accent underline-offset-4 transition-colors hover:text-accent"
+              >
+                <span>Read full case study</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+          )}
+
+          {/* Right: O⁶ Atelier Independent Perfumery */}
+          <div className="flex flex-col justify-between border border-rule bg-accent-soft/45 p-8 md:p-10 lg:col-span-6">
+            <div>
               <p className="flex items-center gap-2 font-mono text-xs text-muted">
-                <span className="text-accent">04</span>
+                <span className="text-accent">03</span>
                 <span aria-hidden="true" className="text-accent-rose">—</span>
                 <span>Independent Perfumery</span>
               </p>
@@ -208,7 +266,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </h2>
               <div aria-hidden="true" className="mt-5 h-px w-10 bg-accent/65" />
 
-              <div className="mt-6 max-w-md space-y-4 font-reading text-lg leading-relaxed text-fg-soft">
+              <div className="mt-6 max-w-md space-y-3.5 font-reading text-lg leading-relaxed text-fg-soft">
                 <p>
                   O⁶ Atelier is an independent perfumery project built around original formulation, olfactory architecture and creative restraint.
                 </p>
@@ -219,14 +277,35 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   No copying. No noise. No shortcuts.
                 </p>
               </div>
+            </div>
 
+            <dl className="my-8 divide-y divide-rule border-y border-rule">
+              {ATELIER.hush.pyramid.map((tier) => (
+                <div
+                  key={tier.tier}
+                  className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                >
+                  <dt className="font-mono text-[10.5px] tracking-[0.16em] text-muted">
+                    {tier.phase}
+                  </dt>
+                  <dd className="font-reading text-lg text-fg">
+                    {tier.notes.join(' · ')}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <p className="font-mono text-[11px] text-muted">
+                {ATELIER.hush.name} · {ATELIER.hush.concentration} · {ATELIER.hush.volume}
+              </p>
               <a
                 href="/atelier"
                 onClick={(event) => {
                   event.preventDefault();
                   onNavigate('/atelier');
                 }}
-                className="group mt-9 inline-flex items-center gap-2 text-sm text-fg underline decoration-accent underline-offset-4 transition-colors hover:text-accent"
+                className="group inline-flex min-h-[40px] items-center gap-2 text-sm text-fg underline decoration-accent underline-offset-4 transition-colors hover:text-accent"
               >
                 <span>Enter O⁶ Atelier</span>
                 <ArrowRight
@@ -234,49 +313,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   aria-hidden="true"
                 />
               </a>
-            </div>
-
-            {/* Right: HUSH Release & Olfactory Structure Teaser */}
-            <div className="flex flex-col justify-between p-8 md:p-12 lg:col-span-6">
-              <div>
-                <p className="flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-accent">
-                  <span aria-hidden="true" className="inline-block h-1.5 w-1.5 rotate-45 bg-accent-rose" />
-                  <span>HUSH</span>
-                </p>
-                <p className="mt-2 font-display text-2xl font-normal text-fg">
-                  First brand release.
-                </p>
-                <p className="mt-1.5 font-mono text-xs text-muted">
-                  Extrait de Parfum · 25% · 30 ml · Eau Lactée.
-                </p>
-              </div>
-
-              <dl className="mt-10 divide-y divide-rule border-y border-rule">
-                <div className="py-4">
-                  <dt className="font-mono text-[10.5px] tracking-[0.18em] text-muted">
-                    OPENING
-                  </dt>
-                  <dd className="mt-1.5 font-reading text-lg text-fg">
-                    Bergamot · Grapefruit · Ginger · Pink Pepper
-                  </dd>
-                </div>
-                <div className="py-4">
-                  <dt className="font-mono text-[10.5px] tracking-[0.18em] text-muted">
-                    HEART
-                  </dt>
-                  <dd className="mt-1.5 font-reading text-lg text-fg">
-                    Orris · Lavender · Clary Sage · Jasmine Sambac
-                  </dd>
-                </div>
-                <div className="py-4">
-                  <dt className="font-mono text-[10.5px] tracking-[0.18em] text-muted">
-                    BASE
-                  </dt>
-                  <dd className="mt-1.5 font-reading text-lg text-fg">
-                    Vetiver · Tonka Bean · Sandalwood
-                  </dd>
-                </div>
-              </dl>
             </div>
           </div>
         </section>
@@ -329,9 +365,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     event.preventDefault();
                     onNavigate(entry.path);
                   }}
-                  className="group flex items-baseline justify-between gap-6 py-5 transition-colors hover:text-accent"
+                  className="group flex min-h-[68px] items-center justify-between gap-6 py-5 transition-colors hover:text-accent"
                 >
-                  <div>
+                  <div className="index-row-shift">
                     <p className="font-mono text-[11px] text-muted">{entry.meta}</p>
                     <p className="mt-1 font-display text-xl text-fg transition-colors group-hover:text-accent sm:text-2xl">
                       {entry.title}

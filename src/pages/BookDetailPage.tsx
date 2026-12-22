@@ -15,7 +15,7 @@ export function BookDetailPage({ book, onNavigate }: BookDetailPageProps) {
   const otherBooks = PUBLISHED_BOOKS.filter((item) => item.slug !== book.slug);
 
   return (
-    <div className="mx-auto max-w-6xl px-6 md:px-10">
+    <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
       <div className="pt-10 md:pt-12">
         <a
           href="/writing"
@@ -23,21 +23,26 @@ export function BookDetailPage({ book, onNavigate }: BookDetailPageProps) {
             event.preventDefault();
             onNavigate('/writing');
           }}
-          className="inline-flex items-center gap-2 text-xs text-muted transition-colors hover:text-fg"
+          className="group inline-flex min-h-[40px] items-center gap-2 text-xs text-muted transition-colors hover:text-fg"
         >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+          <ArrowLeft
+            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+            aria-hidden="true"
+          />
           <span>Back to Writing &amp; Publications</span>
         </a>
       </div>
 
-      <section className="grid gap-12 border-b border-rule pb-16 pt-10 md:grid-cols-12 md:items-start">
-        <div className="md:col-span-4">
+      <section className="grid gap-12 border-b border-rule pb-16 pt-8 md:grid-cols-12 md:items-start lg:gap-16 lg:py-14">
+        <div className="mx-auto w-full max-w-xs md:sticky md:top-24 md:col-span-5 md:mx-0 md:max-w-sm lg:col-span-4">
           <TypographicBookCover book={book} />
         </div>
 
-        <div className="md:col-span-8 md:pl-6">
+        <div className="md:col-span-7 lg:col-span-8">
           <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-            <span className="font-mono tabular-nums">Published Book {book.index}</span>
+            <span className="font-mono tabular-nums text-accent">
+              Published Book {book.index}
+            </span>
             <span aria-hidden="true">·</span>
             <span>{book.language}</span>
           </div>
@@ -49,7 +54,7 @@ export function BookDetailPage({ book, onNavigate }: BookDetailPageProps) {
             {book.subtitle}
           </p>
 
-          <dl className="mt-8 grid gap-6 border-y border-rule py-5 sm:grid-cols-2">
+          <dl className="mt-9 grid gap-6 border-y border-rule py-6 sm:grid-cols-2">
             <div>
               <dt className="font-mono text-[11px] text-muted">Author</dt>
               <dd className="mt-1 text-sm text-fg">{book.author}</dd>
@@ -60,7 +65,7 @@ export function BookDetailPage({ book, onNavigate }: BookDetailPageProps) {
             </div>
           </dl>
 
-          <p className="mt-8 max-w-2xl font-reading text-2xl leading-relaxed text-fg-soft">
+          <p className="mt-8 max-w-[58ch] font-reading text-2xl leading-relaxed text-fg-soft">
             {book.description}
           </p>
 
@@ -69,7 +74,7 @@ export function BookDetailPage({ book, onNavigate }: BookDetailPageProps) {
               href={book.pothiUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-fg px-5 py-2.5 text-sm text-bg transition-opacity hover:opacity-85"
+              className="inline-flex min-h-[44px] items-center gap-2 bg-fg px-6 py-2.5 text-sm text-bg transition-opacity hover:opacity-85"
             >
               <span>Print Edition — Pothi</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -78,7 +83,7 @@ export function BookDetailPage({ book, onNavigate }: BookDetailPageProps) {
               href={book.googlePlayUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-rule px-5 py-2.5 text-sm text-fg transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex min-h-[44px] items-center gap-2 border border-rule bg-surface px-6 py-2.5 text-sm text-fg transition-colors hover:border-accent hover:text-accent"
             >
               <span>Ebook Edition — Google Play Books</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -90,7 +95,7 @@ export function BookDetailPage({ book, onNavigate }: BookDetailPageProps) {
               href={AMAZON_AUTHOR_STORE.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs text-muted underline decoration-rule underline-offset-4 transition-colors hover:text-fg"
+              className="inline-flex min-h-[40px] items-center gap-1.5 text-xs text-muted underline decoration-rule underline-offset-4 transition-colors hover:text-fg"
             >
               <span>{AMAZON_AUTHOR_STORE.label}</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -99,9 +104,9 @@ export function BookDetailPage({ book, onNavigate }: BookDetailPageProps) {
         </div>
       </section>
 
-      <section className="py-14">
+      <section className="py-16">
         <p className="mb-8 font-mono text-xs text-muted">Other Published Books</p>
-        <div className="grid gap-10 sm:grid-cols-2">
+        <div className="grid gap-8 sm:grid-cols-2">
           {otherBooks.map((item) => (
             <a
               key={item.slug}
@@ -110,13 +115,26 @@ export function BookDetailPage({ book, onNavigate }: BookDetailPageProps) {
                 event.preventDefault();
                 onNavigate(`/writing/books/${item.slug}`);
               }}
-              className="group border-t border-rule pt-6"
+              className="group grid gap-5 border border-rule bg-surface p-5 transition-colors hover:border-accent/60 sm:grid-cols-[5.5rem_1fr] sm:items-center"
             >
-              <p className="text-xs text-muted">{item.genres.join(' · ')}</p>
-              <h2 className="mt-2 font-bengali text-3xl text-fg transition-colors group-hover:text-accent">
-                {item.title}
-              </h2>
-              <p className="mt-1 font-bengali text-sm text-fg-soft">{item.subtitle}</p>
+              <div className="hidden aspect-[2/3] w-full overflow-hidden border border-rule bg-bg p-1 sm:block">
+                {item.coverImageUrl && (
+                  <img
+                    src={item.coverImageUrl}
+                    alt={`${item.title} — ${item.author}`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-contain"
+                  />
+                )}
+              </div>
+              <div>
+                <p className="text-xs text-muted">{item.genres.join(' · ')}</p>
+                <h2 className="mt-1.5 font-bengali text-3xl text-fg transition-colors group-hover:text-accent">
+                  {item.title}
+                </h2>
+                <p className="mt-1 font-bengali text-sm text-fg-soft">{item.subtitle}</p>
+              </div>
             </a>
           ))}
         </div>

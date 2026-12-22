@@ -36,7 +36,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
   }, [lightboxFigure]);
 
   return (
-    <div className="mx-auto max-w-6xl px-6 md:px-10">
+    <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
       <ReadingProgress />
 
       {/* Breadcrumb / Back Navigation */}
@@ -82,13 +82,13 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
         {/* In-page section index */}
         <nav
           aria-label="Project report sections"
-          className="mt-10 flex flex-wrap gap-x-5 gap-y-2 border-t border-rule pt-5"
+          className="no-scrollbar mt-10 flex gap-x-6 gap-y-2 overflow-x-auto border-t border-rule pt-5 sm:flex-wrap"
         >
           {SECTION_NAV.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="font-mono text-[11px] text-muted transition-colors hover:text-accent"
+              className="shrink-0 whitespace-nowrap font-mono text-[11px] text-muted transition-colors hover:text-accent"
             >
               {item.label}
             </a>
@@ -468,7 +468,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
               <h3 className="font-display text-2xl text-fg">
                 {project.validationSetupProposed.heading}
               </h3>
-              <p className="mt-3 border-l-2 border-accent pl-4 text-xs leading-relaxed text-fg-soft">
+              <p className="mt-4 border border-rule bg-surface p-4 text-xs leading-relaxed text-fg-soft">
                 {project.validationSetupProposed.framingNote}
               </p>
 
@@ -520,7 +520,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
             <h2 className="mt-2 font-display text-3xl font-normal text-fg">
               {project.reportedResults.heading}
             </h2>
-            <p className="mt-4 border-l-2 border-accent pl-4 text-xs leading-relaxed text-fg-soft">
+            <p className="mt-5 border border-rule bg-surface p-4 text-xs leading-relaxed text-fg-soft">
               {project.reportedResults.methodologicalNote}
             </p>
           </div>
@@ -756,7 +756,8 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
                     src={fig.src}
                     alt={fig.alt}
                     loading="lazy"
-                    className="mx-auto max-h-80 w-full object-contain"
+                    referrerPolicy="no-referrer"
+                    className="mx-auto max-h-80 w-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015]"
                   />
                   <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 border border-[#DED7CC] bg-[#FAF8F4]/95 px-2 py-1 font-mono text-[10px] text-[#292622] opacity-85 transition-opacity group-hover:opacity-100">
                     <Maximize2 className="h-3 w-3" aria-hidden="true" />
@@ -961,7 +962,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
               <button
                 type="button"
                 onClick={() => setLightboxFigure(null)}
-                className="p-1 text-muted transition-colors hover:text-fg"
+                className="flex h-11 w-11 shrink-0 items-center justify-center text-muted transition-colors hover:text-fg"
                 aria-label="Close figure view"
               >
                 <X className="h-5 w-5" />
@@ -972,6 +973,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
               <img
                 src={lightboxFigure.src}
                 alt={lightboxFigure.alt}
+                referrerPolicy="no-referrer"
                 className="mx-auto max-h-[62vh] w-full object-contain"
               />
             </div>

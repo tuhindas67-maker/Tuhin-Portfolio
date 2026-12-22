@@ -3,9 +3,10 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 interface ScrollRevealProps {
   children: ReactNode;
   className?: string;
+  delay?: number;
 }
 
-export function ScrollReveal({ children, className = '' }: ScrollRevealProps) {
+export function ScrollReveal({ children, className = '', delay = 0 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -28,7 +29,7 @@ export function ScrollReveal({ children, className = '' }: ScrollRevealProps) {
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' },
+      { threshold: 0.06, rootMargin: '0px 0px -28px 0px' },
     );
 
     observer.observe(node);
@@ -39,6 +40,7 @@ export function ScrollReveal({ children, className = '' }: ScrollRevealProps) {
     <div
       ref={ref}
       data-visible={visible ? 'true' : 'false'}
+      style={delay > 0 ? { transitionDelay: `${delay}ms` } : undefined}
       className={`scroll-reveal ${className}`}
     >
       {children}

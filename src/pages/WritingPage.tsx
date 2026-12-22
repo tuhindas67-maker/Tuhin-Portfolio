@@ -21,7 +21,16 @@ interface WritingPageProps {
   onNavigate: (path: string) => void;
 }
 
-const BOOK_FILTERS = ['All', 'Psychological Thriller', 'Horror', 'Science Fiction', 'Romance', 'Psychological Fiction', 'Psychological Romance', 'Philosophy'] as const;
+const BOOK_FILTERS = [
+  'All',
+  'Psychological Thriller',
+  'Horror',
+  'Science Fiction',
+  'Romance',
+  'Psychological Fiction',
+  'Psychological Romance',
+  'Philosophy',
+] as const;
 
 export function WritingPage({ onNavigate }: WritingPageProps) {
   const [genreFilter, setGenreFilter] = useState<string>('All');
@@ -32,7 +41,7 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
   }, [genreFilter]);
 
   return (
-    <div className="mx-auto max-w-6xl px-6 md:px-10">
+    <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
       <SectionHeader
         index="03"
         label="The Library"
@@ -48,7 +57,7 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
       </section>
 
       {/* A. Published Books */}
-      <section className="border-b border-rule py-16">
+      <section className="border-b border-rule py-16 md:py-20">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="font-mono text-xs text-accent">
@@ -63,18 +72,18 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
             href={AMAZON_AUTHOR_STORE.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm text-fg underline decoration-accent underline-offset-4 transition-colors hover:text-accent"
+            className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap text-sm text-fg underline decoration-accent underline-offset-4 transition-colors hover:text-accent"
           >
             <span>{AMAZON_AUTHOR_STORE.label}</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
 
-        {/* Genre Filter */}
+        {/* Genre Filter (clean scrollable strip on mobile, wrapped on desktop) */}
         <div
           role="group"
           aria-label="Filter published books by genre"
-          className="mt-8 flex flex-wrap gap-1.5"
+          className="no-scrollbar mt-8 flex gap-1.5 overflow-x-auto pb-1 sm:flex-wrap"
         >
           {BOOK_FILTERS.map((filter) => {
             const active = genreFilter === filter;
@@ -83,10 +92,10 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
                 key={filter}
                 type="button"
                 onClick={() => setGenreFilter(filter)}
-                className={`shrink-0 whitespace-nowrap px-3 py-1.5 text-xs transition-colors ${
+                className={`min-h-[38px] shrink-0 whitespace-nowrap border px-3.5 py-1.5 text-xs transition-colors ${
                   active
-                    ? 'bg-fg text-bg'
-                    : 'text-muted hover:bg-surface-alt hover:text-fg'
+                    ? 'border-fg bg-fg text-bg'
+                    : 'border-transparent text-muted hover:border-rule hover:bg-surface hover:text-fg'
                 }`}
               >
                 {filter}
@@ -95,13 +104,15 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
           })}
         </div>
 
-        <div className="mt-12 space-y-16">
-          {filteredBooks.map((book) => (
+        <div className="mt-12 space-y-14">
+          {filteredBooks.map((book, idx) => (
             <article
               key={book.slug}
-              className="grid gap-10 border-t border-rule pt-12 md:grid-cols-12 md:items-start"
+              className={`grid gap-10 border-t border-rule pt-12 md:grid-cols-12 md:items-center ${
+                idx % 2 === 1 ? 'md:[&>*:first-child]:order-2' : ''
+              }`}
             >
-              <div className="md:col-span-4 lg:col-span-3">
+              <div className="mx-auto w-full max-w-[17rem] md:col-span-4 md:mx-0 md:max-w-none lg:col-span-3">
                 <a
                   href={`/writing/books/${book.slug}`}
                   onClick={(event) => {
@@ -114,9 +125,9 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
                 </a>
               </div>
 
-              <div className="md:col-span-8 lg:col-span-9 lg:pl-6">
+              <div className={`md:col-span-8 lg:col-span-9 ${idx % 2 === 1 ? 'md:pr-8' : 'md:pl-8'}`}>
                 <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-                  <span className="font-mono tabular-nums">Book {book.index}</span>
+                  <span className="font-mono tabular-nums text-accent">Book {book.index}</span>
                   <span aria-hidden="true">·</span>
                   <span>{book.language}</span>
                   <span aria-hidden="true">·</span>
@@ -146,12 +157,12 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
                   {book.description}
                 </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+                <div className="mt-8 flex flex-wrap items-center gap-4">
                   <a
                     href={book.pothiUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 bg-fg px-4 py-2 text-xs text-bg transition-opacity hover:opacity-85"
+                    className="inline-flex min-h-[42px] items-center gap-1.5 bg-fg px-5 py-2 text-xs text-bg transition-opacity hover:opacity-85"
                   >
                     <span>Print Edition — Pothi</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -160,7 +171,7 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
                     href={book.googlePlayUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 border border-rule px-4 py-2 text-xs text-fg transition-colors hover:border-accent hover:text-accent"
+                    className="inline-flex min-h-[42px] items-center gap-1.5 border border-rule bg-surface px-5 py-2 text-xs text-fg transition-colors hover:border-accent hover:text-accent"
                   >
                     <span>Ebook Edition — Google Play Books</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -171,7 +182,7 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
                       event.preventDefault();
                       onNavigate(`/writing/books/${book.slug}`);
                     }}
-                    className="text-xs text-muted underline decoration-rule underline-offset-4 transition-colors hover:text-fg"
+                    className="min-h-[40px] inline-flex items-center px-1 text-xs text-muted underline decoration-rule underline-offset-4 transition-colors hover:text-fg"
                   >
                     Dedicated page
                   </a>
@@ -184,7 +195,7 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
 
       {/* B. Selected Manuscripts (Unpublished) */}
       <ScrollReveal>
-        <section className="border-b border-rule py-16">
+        <section className="border-b border-rule py-16 md:py-20">
           <div className="mb-10">
             <p className="font-mono text-xs text-muted">B — Selected Manuscripts</p>
             <h2 className="mt-2 font-display text-3xl font-normal text-fg md:text-4xl">
@@ -195,18 +206,19 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
             </p>
           </div>
 
-          <div className="grid gap-12 lg:grid-cols-2">
+          <div className="grid gap-8 lg:grid-cols-2">
             {UNPUBLISHED_MANUSCRIPTS.map((ms) => (
               <article
                 key={ms.id}
-                className="grid gap-6 border-t border-rule pt-7 sm:grid-cols-[10.5rem_1fr] sm:items-start"
+                className="grid gap-6 border border-rule bg-surface p-6 sm:grid-cols-[11rem_1fr] sm:items-start sm:p-8"
               >
                 {ms.coverImageUrl && (
-                  <div className="aspect-[2/3] w-40 overflow-hidden border border-rule bg-surface sm:w-full">
+                  <div className="mx-auto aspect-[2/3] w-40 overflow-hidden border border-rule bg-bg p-1.5 sm:mx-0 sm:w-full">
                     <img
                       src={ms.coverImageUrl}
                       alt={`${ms.title} — ${ms.author}`}
                       loading="lazy"
+                      referrerPolicy="no-referrer"
                       className="h-full w-full object-contain"
                     />
                   </div>
@@ -238,7 +250,7 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
                   </p>
 
                   {ms.editorialNote && (
-                    <p className="mt-4 text-xs leading-relaxed text-muted">
+                    <p className="mt-4 border-t border-rule pt-3 text-xs leading-relaxed text-muted">
                       {ms.editorialNote}
                     </p>
                   )}
@@ -251,7 +263,7 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
 
       {/* Fragments in Bengali */}
       <ScrollReveal>
-        <section className="border-b border-rule py-16">
+        <section className="border-b border-rule py-16 md:py-20">
           <div className="mb-12">
             <p className="font-mono text-xs text-accent">Original Excerpts</p>
             <h2 className="mt-2 font-display text-3xl font-normal text-fg md:text-4xl">
@@ -259,17 +271,17 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
             </h2>
           </div>
 
-          <div className="space-y-14">
+          <div className="divide-y divide-rule border-y border-rule">
             {BENGALI_FRAGMENTS.map((fragment) => (
               <figure
                 key={fragment.id}
-                className="grid gap-4 border-t border-rule pt-10 md:grid-cols-12"
+                className="grid gap-4 py-12 md:grid-cols-12"
               >
-                <div className="font-mono text-xs text-muted md:col-span-2">
+                <div className="font-mono text-xs tabular-nums text-accent md:col-span-2">
                   {fragment.index}
                 </div>
                 <div className="md:col-span-10">
-                  <blockquote className="bengali-quote max-w-[42ch]">
+                  <blockquote className="bengali-quote max-w-[44ch]">
                     “{fragment.text}”
                   </blockquote>
                   <figcaption className="mt-5 font-bengali text-sm text-muted">
@@ -289,7 +301,7 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
 
       {/* Standalone Prose Fragments */}
       <ScrollReveal>
-        <section className="border-b border-rule py-16">
+        <section className="border-b border-rule py-16 md:py-20">
           <div className="mb-12">
             <p className="font-mono text-xs text-accent">Independent Writing</p>
             <h2 className="mt-2 font-display text-3xl font-normal text-fg md:text-4xl">
@@ -297,28 +309,29 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
             </h2>
           </div>
 
-          <div className="space-y-14">
+          <div className="space-y-12">
             {STANDALONE_PROSE_FRAGMENTS.map((piece) => (
               <article
                 key={piece.id}
                 id={piece.id}
-                className="grid scroll-mt-24 gap-6 border-t border-rule pt-10 md:grid-cols-12"
+                className="grid scroll-mt-24 gap-8 border border-rule bg-surface p-7 sm:p-10 md:grid-cols-12 md:p-12"
               >
-                <div className="md:col-span-3">
+                <div className="md:col-span-4">
                   <p className="font-mono text-xs text-muted">{piece.category}</p>
-                  <h3 className="mt-2 font-display text-2xl font-normal text-fg">
+                  <h3 className="mt-2 font-display text-2xl font-normal text-fg sm:text-3xl">
                     {piece.label}
                   </h3>
-                  <p className="mt-1 text-xs text-muted">{piece.language}</p>
+                  <p className="mt-1.5 text-xs text-muted">{piece.language}</p>
+                  <div aria-hidden="true" className="mt-6 h-px w-10 bg-accent-rose" />
                 </div>
-                <div className="max-w-[46ch] space-y-5 md:col-span-9">
+                <div className="max-w-[48ch] space-y-5 md:col-span-8">
                   {piece.paragraphs.map((paragraph, idx) => (
                     <p key={`${piece.id}-${idx}`} className="bengali-prose">
                       {paragraph}
                     </p>
                   ))}
                   {piece.signature && (
-                    <p className="pt-2 font-bengali text-sm text-muted">
+                    <p className="pt-3 font-bengali text-sm text-muted">
                       {piece.signature}
                     </p>
                   )}
@@ -331,7 +344,7 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
 
       {/* Reading Notes (Passages by Other Writers) */}
       <ScrollReveal>
-        <section className="border-b border-rule py-16">
+        <section className="border-b border-rule py-16 md:py-20">
           <div className="mb-12">
             <p className="font-mono text-xs text-muted">Kept While Reading</p>
             <h2 className="mt-2 font-display text-3xl font-normal text-fg md:text-4xl">
@@ -339,21 +352,25 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
             </h2>
           </div>
 
-          <div className="space-y-14">
+          <div className="space-y-12">
             {READING_NOTES.map((note) => (
               <figure
                 key={note.id}
                 id={`reading-note-${note.id}`}
-                className="grid scroll-mt-24 gap-6 border-t border-rule pt-10 md:grid-cols-12"
+                className="grid scroll-mt-24 gap-8 border-y border-rule py-12 md:grid-cols-12"
               >
-                <div className="font-mono text-xs text-muted md:col-span-3">
+                <div className="font-mono text-xs text-muted md:col-span-4">
                   Saved Passage
                 </div>
-                <div className="md:col-span-9">
+                <div className="md:col-span-8">
                   <blockquote className="max-w-[54ch] space-y-2.5 font-reading text-xl leading-relaxed text-fg sm:text-[1.3125rem]">
                     {note.lines.map((line, idx) => (
                       <p key={`${note.id}-${idx}`}>
-                        {idx === 0 ? `“${line}` : idx === note.lines.length - 1 ? `${line}”` : line}
+                        {idx === 0
+                          ? `“${line}`
+                          : idx === note.lines.length - 1
+                            ? `${line}”`
+                            : line}
                       </p>
                     ))}
                   </blockquote>

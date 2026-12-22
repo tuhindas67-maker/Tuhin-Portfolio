@@ -13,7 +13,7 @@ export function ArticlePage({ article, onNavigate }: ArticlePageProps) {
   return (
     <>
       <ReadingProgress />
-      <article className="mx-auto max-w-4xl px-6 md:px-10">
+      <article className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-12">
         <div className="pt-10 md:pt-12">
           <a
             href="/writing"
@@ -21,7 +21,7 @@ export function ArticlePage({ article, onNavigate }: ArticlePageProps) {
               event.preventDefault();
               onNavigate('/writing');
             }}
-            className="inline-flex items-center gap-2 text-xs text-muted transition-colors hover:text-fg"
+            className="inline-flex min-h-[40px] items-center gap-2 text-xs text-muted transition-colors hover:text-accent"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back to Writing &amp; Publications</span>

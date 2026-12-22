@@ -7,7 +7,7 @@ export function AtelierPage() {
   const { hush, origin } = ATELIER;
 
   return (
-    <div className="mx-auto max-w-6xl px-6 md:px-10">
+    <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
       <SectionHeader
         index="04"
         label={`Independent Perfumery · Founder: ${ATELIER.founder}`}
@@ -16,11 +16,13 @@ export function AtelierPage() {
       />
 
       {/* Core Credo Strip */}
-      <section className="border-b border-rule bg-accent-soft/55 px-6 py-12 md:px-10 md:py-14">
-        <div className="grid gap-6 sm:grid-cols-3">
+      <section className="border-b border-rule bg-accent-soft/50 px-6 py-12 md:px-12 md:py-14">
+        <div className="grid gap-8 sm:grid-cols-3">
           {ATELIER.credo.map((line, idx) => (
             <div key={line} className="flex items-baseline gap-4">
-              <span className="font-mono text-xs text-muted">0{idx + 1}</span>
+              <span className="font-mono text-xs tabular-nums text-accent">
+                0{idx + 1}
+              </span>
               <p className="font-display text-2xl tracking-tight text-fg sm:text-3xl">
                 {line}
               </p>
@@ -31,10 +33,10 @@ export function AtelierPage() {
 
       {/* HUSH — First Brand Release */}
       <section className="border-b border-rule py-16 md:py-24">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
           {/* Typographic / Olfactory Diagram Plate */}
-          <div className="lg:col-span-5">
-            <div className="flex flex-col items-center justify-between border border-rule bg-accent-soft/45 px-8 py-12 text-center">
+          <div className="lg:sticky lg:top-24 lg:col-span-5">
+            <div className="flex flex-col items-center justify-between border border-rule bg-accent-soft/40 px-8 py-12 text-center md:py-14">
               <p className="font-mono text-[10px] tracking-[0.22em] text-muted">
                 O⁶ ATELIER · {hush.edition.toUpperCase()}
               </p>
@@ -61,7 +63,7 @@ export function AtelierPage() {
           </div>
 
           {/* Specification, Notes Pyramid & Founder Narrative */}
-          <div className="lg:col-span-7 lg:pl-6">
+          <div className="lg:col-span-7">
             <p className="font-mono text-xs text-accent">{hush.releaseLabel}</p>
             <h3 className="mt-2 font-display text-4xl font-normal text-fg sm:text-5xl">
               {hush.name}
@@ -87,7 +89,7 @@ export function AtelierPage() {
             </dl>
 
             {/* Olfactory Composition */}
-            <div className="mt-10">
+            <div className="mt-12">
               <p className="mb-4 font-mono text-xs text-muted">
                 Olfactory Composition
               </p>
@@ -114,7 +116,7 @@ export function AtelierPage() {
             </div>
 
             {/* Founder Narrative */}
-            <div className="mt-12 max-w-[54ch] space-y-2 border-t border-rule pt-8">
+            <div className="mt-12 max-w-[54ch] space-y-2.5 border border-rule bg-surface p-7 sm:p-9">
               <p className="mb-4 font-mono text-[11px] text-muted">
                 Founder Narrative
               </p>
@@ -133,7 +135,7 @@ export function AtelierPage() {
 
       {/* Origin Story */}
       <ScrollReveal>
-        <section className="grid gap-10 border-b border-rule py-16 md:py-24 lg:grid-cols-12">
+        <section className="grid gap-12 border-b border-rule py-16 md:py-24 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="font-mono text-xs text-muted">Origin</p>
             <h2 className="mt-3 font-display text-3xl font-normal leading-tight text-fg md:text-4xl">
@@ -141,14 +143,14 @@ export function AtelierPage() {
             </h2>
           </div>
 
-          <div className="max-w-[62ch] space-y-4 lg:col-span-8 lg:pl-6">
+          <div className="max-w-[62ch] space-y-4 lg:col-span-8 lg:pl-8">
             {origin.paragraphs.map((line) => {
               const isQuote = line.startsWith("'");
               if (isQuote) {
                 return (
                   <blockquote
                     key={line}
-                    className="my-6 border-y border-rule py-6 font-reading text-2xl italic leading-relaxed text-fg"
+                    className="my-8 border-y border-rule py-7 font-reading text-2xl italic leading-relaxed text-fg"
                   >
                     {line}
                   </blockquote>
@@ -168,7 +170,7 @@ export function AtelierPage() {
       </ScrollReveal>
 
       {/* Craft Disciplines */}
-      <section className="py-14">
+      <section className="py-16">
         <p className="mb-4 font-mono text-xs text-muted">Areas of Practice</p>
         <p className="max-w-3xl font-reading text-xl leading-relaxed text-fg-soft">
           {ATELIER.disciplines.join(' · ')}
