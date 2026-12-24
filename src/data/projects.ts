@@ -160,7 +160,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
     ],
     academicMetadata: [
       { label: 'Qualification', value: 'Bachelor of Technology in Mechanical Engineering' },
-      { label: 'Author', value: 'Tuhin Das (Roll / Reg. 26300722060)' },
+      { label: 'Author', value: 'Tuhin Das' },
       { label: 'Institution', value: 'Regent Education and Research Foundation Group of Institutions, Barrackpore, West Bengal, India' },
       { label: 'University Affiliation', value: 'Maulana Abul Kalam Azad University of Technology (MAKAUT)' },
       { label: 'Supervisor', value: 'Dr. Banarsi Pandey, Assistant Professor (Department of Mechanical Engineering)' },
