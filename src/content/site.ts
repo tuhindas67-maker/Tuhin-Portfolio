@@ -1,8 +1,8 @@
 /**
  * Central site configuration.
- * Update SITE_URL once your Cloudflare Pages subdomain or custom domain is live.
+ * Canonical public origin for metadata, structured data, and search indexing.
  */
-export const SITE_URL = 'https://aflowingabsurdist.pages.dev';
+export const SITE_URL = 'https://a-flowing-absurdist.ai.studio';
 
 export const SITE_META = {
   brandName: 'A Flowing Absurdist',
