@@ -76,18 +76,30 @@ Open `src/content/contact.ts`. Add your `email`, `location`, or entries in `prof
 
 ---
 
-## 3. Hosting for Free on GitHub + Cloudflare Pages
+## 3. Current Publication & Deployment
 
-1. Push this project to a **private GitHub repository**.
-2. Go to **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
-3. Select your repository and enter these settings:
+**Current published site:** <https://a-flowing-absurdist.ai.studio/>
+
+This repository is the source-code home for the site. A change committed here updates the public website only when the hosting service is connected to this repository and its deployment pipeline is enabled. The published AI Studio URL and this GitHub repository should therefore be treated as separate until that connection is explicitly configured. After source changes, republish through the active hosting workflow when required.
+
+The production build is generated with:
+
+```bash
+npm install
+npm run build
+```
+
+Vite writes the deployable site to `dist/`.
+
+### Optional alternative: Cloudflare Pages
+
+To host this project independently on Cloudflare Pages:
+
+1. Open **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
+2. Select this repository and use:
    - **Framework preset**: `Vite`
    - **Build command**: `npm run build`
    - **Build output directory**: `dist`
-4. Click **Save and Deploy**.
-5. Once live, copy your free `*.pages.dev` URL (or future custom domain) into:
-   - `SITE_URL` in `src/content/site.ts`
-   - `public/sitemap.xml`
-   - `public/robots.txt`
+3. Deploy, then configure the chosen canonical domain in `src/content/site.ts`, `index.html`, `public/sitemap.xml`, and `public/robots.txt`.
 
-The included `public/_redirects` file automatically handles direct page refreshes on every route (e.g., `/about`, `/atelier`, `/writing/books/18-9-hz`), and `public/_headers` adds standard security headers.
+The included `public/_redirects` file handles direct page refreshes on routes such as `/about`, `/atelier`, and `/writing/books/18-9-hz`. The `public/_headers` file supplies the site's security headers.
