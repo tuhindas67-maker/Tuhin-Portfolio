@@ -5,17 +5,23 @@ export interface ContactLink {
   note?: string;
 }
 
-/**
- * Centralized editable contact file.
- * Do not invent email addresses, phone numbers, or social profiles.
- * Add only details you explicitly choose to publish publicly.
- */
 export const CONTACT_DETAILS = {
   intro:
-    'This contact ledger stays deliberately quiet. Only details explicitly entered in src/content/contact.ts appear here.',
-  email: '',
+    'For correspondence regarding writing, engineering, perfumery, or thoughtful conversation.',
+  email: 'tuhindas67@gmail.com',
   location: '',
-  profiles: [] as ContactLink[],
+  profiles: [
+    {
+      label: 'Instagram',
+      value: '@gentleabsurdist_',
+      href: 'https://www.instagram.com/gentleabsurdist_/',
+    },
+    {
+      label: 'Facebook',
+      value: 'Tuhin Das',
+      href: 'https://www.facebook.com/share/1DRzoMzVsU/',
+    },
+  ] as ContactLink[],
   authorPlatform: {
     label: 'Amazon Author Store',
     value: 'Explore all books on Amazon.',

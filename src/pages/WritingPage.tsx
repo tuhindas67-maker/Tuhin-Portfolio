@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { ChapterPager } from '../components/ChapterPager';
-import { EmptyArchiveNotice } from '../components/EmptyArchiveNotice';
 import { TypographicBookCover } from '../components/FlowMotif';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { FUTURE_ARTICLES } from '../content/journal';
@@ -14,7 +13,6 @@ import {
 import {
   BENGALI_FRAGMENTS,
   READING_NOTES,
-  STANDALONE_PROSE_FRAGMENTS,
 } from '../content/quotations';
 
 interface WritingPageProps {
@@ -67,7 +65,7 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
           </h1>
 
           <p className="exhibit-rise-3 mt-6 max-w-2xl font-reading text-xl leading-relaxed text-fg-soft md:text-[1.375rem]">
-            Published Bengali books, unpublished manuscripts, original Bengali fragments, and space for future essays and poetry.
+            Published Bengali books, unpublished manuscripts, original Bengali fragments, and standalone literary prose.
           </p>
 
           <p className="mt-8 border-t border-rule pt-5 text-xs leading-relaxed text-muted">
@@ -323,50 +321,6 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
         </section>
       </ScrollReveal>
 
-      {/* Standalone Prose Fragments — Single-Sheet Chapbook Leaf */}
-      <ScrollReveal>
-        <section className="border-b border-rule bg-surface-alt py-16 md:py-24">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-            <div className="mb-12 text-center">
-              <p className="font-mono text-xs text-accent">Independent Writing</p>
-              <h2 className="mt-2 font-display text-3xl font-normal text-fg md:text-4xl">
-                Prose Fragments
-              </h2>
-            </div>
-
-            <div className="space-y-12">
-              {STANDALONE_PROSE_FRAGMENTS.map((piece) => (
-                <article
-                  key={piece.id}
-                  id={piece.id}
-                  className="mx-auto max-w-3xl scroll-mt-24 border border-rule bg-surface px-7 py-12 sm:px-14 sm:py-16"
-                >
-                  <div className="border-b border-rule pb-6 text-center">
-                    <p className="font-mono text-[11px] tracking-[0.14em] text-muted">
-                      {piece.category} · {piece.language}
-                    </p>
-                    <h3 className="mt-2 font-display text-3xl font-normal text-fg">
-                      {piece.label}
-                    </h3>
-                  </div>
-                  <div className="mx-auto mt-9 max-w-[48ch] space-y-5">
-                    {piece.paragraphs.map((paragraph, idx) => (
-                      <p key={`${piece.id}-${idx}`} className="bengali-prose">
-                        {paragraph}
-                      </p>
-                    ))}
-                    {piece.signature && (
-                      <p className="pt-4 text-right font-bengali text-sm text-muted">
-                        {piece.signature}
-                      </p>
-                    )}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      </ScrollReveal>
 
       {/* Reading Notes — Quiet Pinned Slip on Soft Rose Wash */}
       <ScrollReveal>
@@ -410,52 +364,63 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
         </section>
       </ScrollReveal>
 
-      {/* C. Future Writing & Essays */}
-      <section className="bg-bg py-16 md:py-20">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-          <div className="mb-8">
-            <p className="font-mono text-xs text-muted">C — Future Writing &amp; Essays</p>
-            <h2 className="mt-2 font-display text-3xl font-normal text-fg md:text-4xl">
-              Essays, poetry &amp; reflections
-            </h2>
-          </div>
+      {/* C. Published Prose Fragments & Essays */}
+      {FUTURE_ARTICLES.length > 0 && (
+        <section className="bg-bg py-16 md:py-24">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+            <div className="mb-12 text-center">
+              <p className="font-mono text-xs text-accent">C · Prose &amp; Essays</p>
+              <h2 className="mt-2 font-display text-3xl font-normal text-fg md:text-4xl">
+                Selected Literary Prose
+              </h2>
+            </div>
 
-          {FUTURE_ARTICLES.length > 0 ? (
-            <div className="divide-y divide-rule border-y border-rule">
+            <div className="space-y-12">
               {FUTURE_ARTICLES.map((article) => (
-                <a
+                <article
                   key={article.slug}
-                  href={`/writing/articles/${article.slug}`}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    onNavigate(`/writing/articles/${article.slug}`);
-                  }}
-                  className="group block py-7"
+                  id={article.slug}
+                  className="mx-auto max-w-3xl scroll-mt-24 border border-rule bg-surface px-7 py-12 sm:px-14 sm:py-16"
                 >
-                  <p className="text-xs text-muted">
-                    {article.language} · {article.category} · {article.publishedDate}
-                  </p>
-                  <h3
-                    className={`mt-2 text-3xl text-fg transition-colors group-hover:text-accent ${
-                      article.language === 'Bengali' ? 'font-bengali' : 'font-display'
-                    }`}
-                  >
-                    {article.title}
-                  </h3>
-                  <p className="mt-2 max-w-2xl text-sm text-fg-soft">
-                    {article.excerpt}
-                  </p>
-                </a>
+                  <div className="border-b border-rule pb-6 text-center">
+                    <p className="font-mono text-[11px] tracking-[0.14em] text-muted">
+                      {article.category} · {article.language}
+                    </p>
+                    <h3 className="mt-2 font-display text-3xl font-normal text-fg sm:text-4xl">
+                      <a
+                        href={`/writing/articles/${article.slug}`}
+                        onClick={(event) => {
+                          event.preventDefault();
+                          onNavigate(`/writing/articles/${article.slug}`);
+                        }}
+                        className="transition-colors hover:text-accent"
+                      >
+                        {article.title}
+                      </a>
+                    </h3>
+                  </div>
+
+                  <div className="mx-auto mt-9 max-w-[48ch] space-y-5">
+                    {article.paragraphs.map((paragraph, idx) => (
+                      <p
+                        key={`${article.slug}-${idx}`}
+                        className={article.language === 'Bengali' ? 'bengali-prose' : 'literary-prose'}
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
+                    {article.signature && (
+                      <p className="pt-4 text-right font-bengali text-sm text-muted">
+                        {article.signature}
+                      </p>
+                    )}
+                  </div>
+                </article>
               ))}
             </div>
-          ) : (
-            <EmptyArchiveNotice
-              message="Notes will appear here as they are written."
-              guidance="Add future essays, poetry, or reflections inside FUTURE_ARTICLES in src/content/journal.ts."
-            />
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
       <ChapterPager currentId="writing" onNavigate={onNavigate} />
     </div>

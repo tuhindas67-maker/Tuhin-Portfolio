@@ -274,7 +274,7 @@ function StageVisual({
         <div className={`flex h-full flex-col justify-between bg-surface text-fg ${pad}`}>
           <div className="flex items-center justify-between font-mono text-[10.5px] tracking-[0.14em] text-muted">
             <span className="text-accent">06 · {item.roomName}</span>
-            <span>Bilingual Essay</span>
+            <span>Personal Reflection · English</span>
           </div>
 
           <div className="my-8 max-w-lg">
@@ -284,6 +284,9 @@ function StageVisual({
             <p className="mt-3 text-xs text-muted">— {IDENTITY.epigraph.author}</p>
             <div aria-hidden="true" className="my-7 h-px w-12 bg-accent-rose" />
             <p className="font-reading text-xl text-fg-soft">
+              The Imperfect Business of Being Human
+            </p>
+            <p className="mt-1 text-xs italic text-muted">
               Somewhere Between Connection and Withdrawal
             </p>
           </div>
@@ -330,7 +333,7 @@ function StageVisual({
             </p>
             <div aria-hidden="true" className="my-5 h-px w-12 bg-accent/70" />
             <p className="font-reading text-lg leading-relaxed text-fg-soft">
-              Published Bengali editions on Amazon, Pothi, and Google Play Books.
+              tuhindas67@gmail.com · Instagram · Facebook · Amazon Author Store.
             </p>
           </div>
 

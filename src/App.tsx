@@ -126,7 +126,7 @@ export default function App() {
         applySeo({
           title: `About — ${SITE_META.fullTitle}`,
           description:
-            'English and Bengali biography of Tuhin Das — mechanical engineer (B.Tech 2025), writer, teacher, perfumer, and independent thinker.',
+            'Read the English and Bengali biography of Tuhin Das — mechanical engineer (B.Tech 2025), writer, teacher, perfumer, and independent thinker.',
           path: '/about',
         });
         break;
@@ -134,7 +134,7 @@ export default function App() {
         applySeo({
           title: `Engineering — ${SITE_META.fullTitle}`,
           description:
-            'Mechanical engineering foundations, final-year B.Tech FEM CBN tool wear project, thermodynamics, fluid mechanics, heat transfer, classical physics, and industrial application work at PPS.',
+            'Mechanical engineering archive of Tuhin Das: B.Tech FEM CBN tool wear thesis, thermodynamics, fluid mechanics, heat transfer, and physics notes.',
           path: '/engineering',
         });
         break;
@@ -182,7 +182,7 @@ export default function App() {
         applySeo({
           title: `Writing & Publications — ${SITE_META.fullTitle}`,
           description:
-            'Published Bengali books by Tuhin Das (১৮.৯ হার্জ, আরিগাতো, ভাঁটার সময়), unpublished manuscripts, and original Bengali literary fragments.',
+            'Explore published Bengali books by Tuhin Das (১৮.৯ হার্জ, আরিগাতো, ভাঁটার সময়), unpublished manuscripts, fragments, and the prose piece Nirbak.',
           path: '/writing',
         });
         break;
@@ -249,7 +249,7 @@ export default function App() {
         applySeo({
           title: `O⁶ Atelier — ${SITE_META.fullTitle}`,
           description:
-            'O⁶ Atelier, an independent perfumery project founded by Tuhin Das, and HUSH (Extrait de Parfum 25%, 30 ml, Eau Lactée). No copying. No noise. No shortcuts.',
+            'Discover O⁶ Atelier, founded by Tuhin Das, and HUSH (Extrait de Parfum 25%, 30 ml, Eau Lactée). No copying. No noise. No shortcuts.',
           path: '/atelier',
         });
         break;
@@ -257,7 +257,7 @@ export default function App() {
         applySeo({
           title: `Beyond the Syllabus — ${SITE_META.fullTitle}`,
           description:
-            'Independent interest archive covering astronomy, astrophysics, quantum measurement, the three-body problem, Fermi paradox, and open questions.',
+            'Explore astronomy, astrophysics, quantum measurement, the three-body problem, the Fermi paradox, and open scientific questions.',
           path: '/beyond-the-syllabus',
         });
         break;
@@ -265,7 +265,7 @@ export default function App() {
         applySeo({
           title: `Mind, Meaning & the Absurd — ${SITE_META.fullTitle}`,
           description:
-            'Contemplative space exploring psychology, absurdism, scepticism, epistemology, ethics, belief, and disbelief.',
+            'Read essays and inquiry on psychology, absurdism, scepticism, power, Edgar Allan Poe, epistemology, ethics, belief, and disbelief.',
           path: '/mind-meaning-absurd',
         });
         break;
@@ -273,21 +273,23 @@ export default function App() {
         applySeo({
           title: `Interests & Journal — ${SITE_META.fullTitle}`,
           description:
-            'Literature, music, audio technology, psychology, philosophy, coffee, and journal notes by Tuhin Das.',
+            'Personal reading notes, literature, music, audio technology, psychology, philosophy, coffee, and journal reflections by Tuhin Das.',
           path: '/interests-journal',
         });
         break;
       case 'kiki':
         applySeo({
           title: `Kiki: A Bond Unbroken — ${SITE_META.fullTitle}`,
-          description: 'In memory of Kiki (March 2023 – August 2023).',
+          description:
+            'Kiki: A Bond Unbroken (March 2023 – August 2023) — a quiet personal memorial account and framed photograph dedicated to Kiki.',
           path: '/personal-archive/kiki-a-bond-unbroken',
         });
         break;
       case 'contact':
         applySeo({
           title: `Contact — ${SITE_META.fullTitle}`,
-          description: 'Correspondence and published author links for Tuhin Das.',
+          description:
+            'Connect with Tuhin Das via email, Instagram, Facebook, or the Amazon Author Store for writing, engineering, perfumery, or conversation.',
           path: '/contact',
         });
         break;

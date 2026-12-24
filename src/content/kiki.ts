@@ -22,8 +22,8 @@ export const KIKI_MEMORIAL: MemorialRecord = {
   title: 'Kiki: A Bond Unbroken',
   dates: 'March 2023 – August 2023',
   label: 'Personal Archive · In Memory',
-  photoUrl: undefined,
-  photoAlt: 'Photograph of Kiki',
+  photoUrl: '/assets/aistudio/WhatsApp_Image_2026-12-25_at_3.13.11_AM_7d9ced92.jpeg',
+  photoAlt: 'Kiki: A Bond Unbroken — August 13, 2023 memorial photograph',
   openingParagraphs: [
     'In March 2023, a friend told me about a kitten abandoned outside his house. Unable to care for it, he asked for help. I took the tiny kitten in, and she instantly became the center of my world. Reminding me of Jiji from “Kiki’s Delivery Service,” I named her Kiki.',
     'Days turned into weeks, and Kiki and I formed an unbreakable bond. Her playful spirit and sapphire eyes held a depth of trust and love that filled my heart. It was as if she were saying, “Dada, I’m so happy to be with you.”',

@@ -37,7 +37,7 @@ export const NAVIGATION: NavigationItem[] = [
     numeral: '03',
     label: 'Writing & Publications',
     path: '/writing',
-    description: 'Published Bengali books, unpublished manuscripts, fragments, and future essays.',
+    description: 'Published Bengali books, unpublished manuscripts, essays, and literary fragments.',
     placement: 'primary',
   },
   {
@@ -69,7 +69,7 @@ export const NAVIGATION: NavigationItem[] = [
     numeral: '07',
     label: 'Interests & Journal',
     path: '/interests-journal',
-    description: 'Literature, music, audio, psychology, philosophy, coffee, and future notes.',
+    description: 'Literature, music, audio, psychology, philosophy, coffee, and journal notes.',
     placement: 'more',
   },
   {
@@ -77,7 +77,7 @@ export const NAVIGATION: NavigationItem[] = [
     numeral: '08',
     label: 'Contact',
     path: '/contact',
-    description: 'Correspondence details configured by the owner.',
+    description: 'Direct correspondence, social profiles, and published author links.',
     placement: 'more',
   },
 ];

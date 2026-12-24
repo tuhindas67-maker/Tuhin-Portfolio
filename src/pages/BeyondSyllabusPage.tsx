@@ -170,6 +170,31 @@ export function BeyondSyllabusPage({ onNavigate }: BeyondSyllabusPageProps) {
                 </article>
               ))}
             </div>
+
+            <div className="mt-12 flex flex-col justify-between gap-4 border border-rule bg-surface p-6 sm:flex-row sm:items-center">
+              <div>
+                <p className="font-mono text-[10.5px] text-muted">
+                  Related Collection · Mind, Meaning &amp; the Absurd
+                </p>
+                <p className="mt-1 font-display text-2xl text-fg">
+                  Physics, Cosmology &amp; the Nature of Time
+                </p>
+                <p className="mt-1 text-xs text-fg-soft">
+                  The Big Bounce, thermodynamic arrow of time, entropy, and physical vs. cosmological vs. psychological time.
+                </p>
+              </div>
+              <a
+                href="/mind-meaning-absurd#collection-physics-time"
+                onClick={(event) => {
+                  if (!onNavigate) return;
+                  event.preventDefault();
+                  onNavigate('/mind-meaning-absurd#collection-physics-time');
+                }}
+                className="shrink-0 font-mono text-xs text-accent underline decoration-accent underline-offset-4"
+              >
+                Explore Collection D →
+              </a>
+            </div>
           </div>
         </section>
       </ScrollReveal>

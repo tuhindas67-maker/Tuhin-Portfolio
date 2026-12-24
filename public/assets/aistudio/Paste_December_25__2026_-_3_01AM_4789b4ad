@@ -1,0 +1,529 @@
+
+
+# FINAL EDITORIAL COMPLETION & LAUNCH READINESS
+
+You are working on my existing personal portfolio website, not creating a new project.
+
+Your task is to complete the editorial content, remove every unfinished public-facing element, correct the content architecture, populate the contact page, and prepare the existing website for a genuine public launch.
+
+This is an implementation task. Do not merely explain what should be changed. Inspect the existing project, identify the relevant components and content files, make the changes directly, and verify the result.
+
+## 1. Non-negotiable content rules
+
+1. Preserve all existing published writing word-for-word unless I explicitly provide replacement text.
+2. Do not shorten, summarise, paraphrase, silently correct, or remove any existing essay or literary fragment.
+3. Do not invent personal experiences, opinions, achievements, technical work, qualifications, publications, or research findings.
+4. Do not publish internal development instructions, editorial notes, empty placeholders, or implementation guidance as website content.
+5. Do not expose labels such as:
+   - Notes will appear here.
+   - Add future essays here.
+   - Possible Areas of Future Exploration.
+   - Proposed Essay.
+   - Introductory editorial note only.
+   - Complete essay has not yet been written.
+   - Edit this file to publish your details.
+6. If a section has no genuine publishable content, remove it from the public interface and navigation until it is ready. Do not replace it with filler.
+7. Keep the existing typography system unchanged: font families, font weights, font sizes, line heights, letter spacing, Bengali font fallbacks and their rendering behaviour must remain intact.
+8. Preserve the PAPER/INK themes and their existing functionality.
+9. Do not change the overall identity of the website or turn it into a generic portfolio template.
+10. Keep the website responsive, accessible, and consistent across desktop and mobile.
+
+---
+
+# 2. TECHNICAL NOTES — REMOVE THE EMPTY PUBLIC SECTION
+
+Current public-facing content:
+
+Technical Notes
+
+Notes will appear here as they are written.
+
+Add future technical notes under TECHNICAL_NOTES in src/content/engineering.ts.
+
+This is not acceptable on a launched website.
+
+Actions:
+
+- Remove the empty Technical Notes section from the public page.
+- Remove its empty-state message.
+- Remove the instruction mentioning `TECHNICAL_NOTES` and `src/content/engineering.ts`.
+- If the section has its own navigation entry, remove that entry too.
+- Do not delete genuine engineering content elsewhere.
+- Do not fabricate technical notes simply to fill the space.
+- Keep the underlying content architecture extensible so technical notes can be added later.
+
+The Engineering page must display only actual, meaningful content that currently exists.
+
+---
+
+# 3. COLLECTION C — FUTURE WRITING & ESSAYS
+
+The existing public page displays:
+
+"Notes will appear here as they are written."
+
+"Add future essays, poetry, or reflections inside FUTURE_ARTICLES in src/content/journal.ts."
+
+Remove both.
+
+The page must not look like an unfinished CMS or an empty development template.
+
+Instead, publish the completed literary fragment supplied below.
+
+## Published Prose Fragment
+
+Collection: C — Future Writing & Essays
+
+Category: Prose Fragment · Bengali
+
+Title: **Nirbak**
+
+Use the following text exactly as supplied. Preserve the Bengali language, paragraph structure, punctuation, literary vocabulary and original wording. Do not translate or rewrite this fragment.
+
+অতর্কিতেই বটের ছায়ার আস্তরণ খসে পড়ে, মৌনতার প্রতিবাদে স্বেচ্ছাচারিতার প্রলাপ তখন নিয়মমাফিক কড়া নাড়ে। প্রাচীন গির্জার ভেঙে যাওয়া স্তম্ভগুলোর গায়ে সময়ের আয়ুরেখা, রেখাগুলো আমরণ গেয়ে চলে এক অদ্ভুত গান।
+
+সেই গানটার জন্ম এক বদ্ধ ঘরে, যেখানে শব্দের অনুরণন নিষেধ। তবু চিন্তার ঘেরাটোপে আটকে থাকা এক নিস্তেজ শরীরের মাথার ভেতর ফ্রয়েডীয় ভাবনাগুলো ঘুরে বেড়ায়। শহরের কোথাও, কোনও এক অচেনা মজলিসে একটা বাচ্চা মেয়ে অসম্ভব প্রেমের গান গেয়ে চলেছে। অন্য কোথাও এক যুবক সিগারেটের ধোঁয়া ছাড়তে ছাড়তে চলে যায়।
+
+একাকিত্বের সাক্ষ্যপ্রমাণ দিতে মানুষ ভিড় করে এক দরজা থেকে আরেক দরজায়। চৌকাঠ পেরোলেই কোথাও বিদ্রূপের ইঙ্গিত, কোথাও ভিতরের ঘর থেকে ভেসে আসে ভায়োলিনের সুর। শতাব্দীপ্রাচীন ধ্রুবতারাও উন্মত্ত আকাশে দিক হারায়, শেষে মরীচিকার মতো মিলিয়ে যায়।
+
+© তুহিন'২৬
+
+Important presentation instructions:
+
+- The title is **Nirbak**, not "Untitled Fragment".
+- Do not publish it as an unfinished draft.
+- Do not add "to be continued", "more fragments coming soon", or any similar filler.
+- Do not add an invented English translation.
+- Keep the Bengali text readable and visually comfortable on mobile.
+- Preserve the original copyright line.
+- Remove the old placeholder content from this collection.
+
+This is a finished literary fragment, not an announcement of future writing.
+
+---
+
+# 4. PHILOSOPHY & INQUIRY — SOCIETY, POWER & BELONGING
+
+The existing section is labelled:
+
+"Proposed Subsection · Planned Essay"
+
+"The Manufacture of Belonging"
+
+"Proposed Long-Form Essay · Not Yet Written"
+
+Remove all these unfinished labels.
+
+I want this subject to appear as a completed standalone editorial essay.
+
+Do not mention any political party by name.
+
+Do not dilute the critical position into vague, artificial neutrality. The essay should retain a clear commitment to secular inquiry, rational scrutiny, equality, freedom of expression, democratic accountability and the right to question authority.
+
+Use the following finished article as the public-facing copy.
+
+## The Manufacture of Belonging
+
+*Religion, caste, power, dissent and the cost of asking questions.*
+
+I have often wondered how much of what we call identity is genuinely chosen, and how much is inherited before we are even old enough to question it.
+
+We are born into families, communities, languages, social structures and belief systems that already have names for us. Before we develop an understanding of ourselves, the world has often assigned us a place within it. These inherited identities can offer belonging, continuity and a sense of shared history. But they can also become instruments through which boundaries are drawn, hierarchies are preserved and independent thought is discouraged.
+
+The problem, in my view, begins when belonging becomes conditional upon intellectual obedience.
+
+Religion, as a personal conviction or cultural inheritance, is not automatically a political problem. Nor should an individual's faith be treated as evidence of their political position, moral character or intellectual capacity. The concern arises when religious identity is mobilised as a measure of citizenship, when majoritarian sentiment is used to justify unequal treatment, or when questioning an influential belief is portrayed as an offence against an entire community.
+
+A similar question must be asked of caste.
+
+Caste hierarchy is not merely an abstract social classification or a historical curiosity. It is connected to inherited privilege, exclusion, access to opportunity and the distribution of social power. Its persistence deserves scrutiny not because people should be reduced to their caste identities, but because institutions and social arrangements can reproduce inequality long after their origins have been normalised or forgotten.
+
+It is worth examining who benefits from these arrangements, whose experiences are treated as authoritative, and whose grievances are dismissed as inconvenient.
+
+Power, however, does not operate through inherited identity alone. It also operates through wealth, institutional influence, political access, control over information and the ability to shape public narratives. Those who possess disproportionate influence can sometimes present their interests as the interests of everyone else. The language of collective welfare can then become difficult to distinguish from the preservation of particular advantages.
+
+This is why public scrutiny matters.
+
+A democratic society cannot depend solely on the goodwill of those who exercise authority. It requires institutions that can be questioned, decisions that can be examined, and citizens who are free to disagree without being compelled to demonstrate loyalty first.
+
+Criticism of a government is not automatically criticism of a country. Questioning a policy is not an act of hostility towards fellow citizens. Demanding accountability does not amount to rejecting the idea of a nation.
+
+National interest, state authority, political allegiance and democratic accountability are related, but they are not interchangeable concepts.
+
+A government is an institution entrusted with public responsibilities. It is neither identical to the country nor beyond examination. The legitimacy of public authority must remain connected to its conduct, its decisions and the consequences of its policies. Treating criticism as disloyalty only weakens the distinction between public service and unquestioned power.
+
+The same scrutiny must apply to every political organisation, institution, religious authority, social movement and ideological position. No group should receive immunity simply because its supporters consider its intentions noble or its identity historically significant.
+
+But questioning power also requires intellectual discipline.
+
+Disagreement should not become an excuse for inventing allegations, attributing motives without evidence or treating entire communities as uniform political actors. A criticism that cannot distinguish between an institution and the people associated with it risks reproducing the very simplifications it claims to oppose.
+
+Evidence matters. Context matters. The difference between a documented fact, a reasonable interpretation and a personal judgement matters.
+
+An argument does not become stronger merely because it is emotionally satisfying. Nor does an opinion become factual because it is repeated frequently or supported by a large crowd.
+
+Mass persuasion can create an impression of certainty where uncertainty remains. Repetition can make an assertion feel familiar enough to be accepted without examination. Collective identity can make disagreement uncomfortable, particularly when questioning a shared belief is interpreted as abandoning the people who hold it.
+
+This is where independent reasoning becomes important.
+
+I do not believe that the answer is to replace one unquestioned allegiance with another. That would simply reproduce the same intellectual dependence under a different name. The point is not to demand that everyone arrive at identical conclusions. It is to preserve the conditions under which people can examine ideas, challenge assumptions, revise their positions and disagree without surrendering their dignity.
+
+I am interested in the mechanisms through which belonging is manufactured, how social narratives become powerful, and why people sometimes surrender their capacity to question in exchange for the security of collective acceptance.
+
+Perhaps the most important question is not whether we belong somewhere, but what we are expected to surrender in order to remain there.
+
+If belonging requires silence, if identity requires obedience, or if citizenship requires the suspension of reason, then the price of acceptance deserves to be questioned.
+
+To me, the right to question is not an inconvenience to democracy. It is one of its necessary conditions.
+
+---
+
+## Editorial presentation rules
+
+- Publish this as a completed essay, not a proposal.
+- Remove the "Central Proposition" block.
+- Remove the numbered "Structured Outline · Areas of Examination".
+- Remove the "Editorial Position & Evidentiary Standards" checklist.
+- Remove the note saying the complete essay has not yet been written.
+- Do not display the old planning notes anywhere on the public website.
+- Keep the essay readable, with proper paragraph spacing and a restrained editorial layout.
+- Do not add fabricated publication dates, citations, statistics or claims of research.
+- If a future version introduces specific contemporary factual claims, support them with reliable sources.
+
+The essay should read as a coherent personal intellectual position, not a policy document or a list of topics.
+
+---
+
+# 5. COLLECTION G — LITERATURE & PERSONAL INFLUENCES
+
+The current Poe section is incomplete and reads like an outline for an essay that has not been written.
+
+I do not want a list of possible areas of exploration on the public website.
+
+I have written the Bengali psychological thriller **১৮.৯ হার্জ**, drawing inspiration from Edgar Allan Poe's literary legacy and the three Auguste Dupin stories.
+
+The connection must be represented accurately.
+
+Use the following finished essay.
+
+## Why I Admire Edgar Allan Poe
+
+*On literary influence, analytical detection, psychological unease and the making of ১৮.৯ হার্জ.*
+
+Edgar Allan Poe occupies an interesting place in my literary imagination, not simply because of the atmosphere surrounding his work, but because of the way he approached the construction of a story.
+
+His writing brings together psychological tension, narrative design, uncertainty and the careful arrangement of information. There is often a distance between what appears to be happening and what the reader is gradually invited to understand. That distance is part of what makes his work so compelling to revisit.
+
+My interest in Poe is also connected to my own writing. My Bengali psychological thriller, **১৮.৯ হার্জ**, was written with an awareness of the literary legacy he helped shape. His influence was a point of inspiration, particularly through the tradition of psychological and analytical storytelling associated with his work. This does not make my book an imitation of Poe. Influence and imitation are not the same thing, and I regard that distinction as important.
+
+The three stories featuring Auguste Dupin are particularly significant:
+
+- *The Murders in the Rue Morgue* (1841)
+- *The Mystery of Marie Rogêt* (1842–1843)
+- *The Purloined Letter* (1844)
+
+Together, these stories are commonly discussed as the Dupin stories. They occupy an important position in the development of detective fiction and offer an enduring exploration of observation, inference and analytical reasoning.
+
+What interests me about Dupin is the distinction between merely receiving information and understanding what that information implies. An observation, by itself, does not necessarily provide an explanation. Its significance depends on context, relationships, overlooked details and the ability to reconsider an apparently obvious conclusion.
+
+That distinction has a wider relevance beyond detective fiction.
+
+People often mistake familiarity for understanding. We see something, assign it an interpretation and then become attached to that interpretation. Yet perception is not always reliable, and the first explanation is not necessarily the correct one. The process of examining an assumption can sometimes be more revealing than the assumption itself.
+
+Poe's work also demonstrates how atmosphere can become part of narrative construction. Unease does not always depend on an explicit threat. It can emerge through uncertainty, restricted information, an unstable sense of reality or the gradual recognition that something is not quite what it first appeared to be.
+
+I find that intersection between psychological experience and narrative structure particularly interesting.
+
+There is also something worth considering in the way mystery fiction engages the reader. A story does not merely reveal information; it manages the reader's expectations about information. What is withheld, what is emphasised, what appears incidental and what becomes significant all contribute to the experience of reading.
+
+For me, Poe remains an important literary influence because his work invites attention to both the architecture of a story and the uncertainty of human perception.
+
+His legacy is not limited to the history of detective fiction or Gothic literature. It also offers a way to think about the relationship between observation, interpretation, psychological experience and the stories we construct to make sense of the world.
+
+That relationship was part of the literary territory I wanted to explore when writing **১৮.৯ হার্জ**.
+
+And perhaps that is one of the reasons I continue to return to his work: a good mystery does not merely ask what happened. It asks how we came to believe that we understood what happened in the first place.
+
+---
+
+## Poe section implementation rules
+
+- Publish the essay as a complete article.
+- Remove "Introductory editorial note only".
+- Remove "Other Possible Areas of Exploration".
+- Remove "Possible Areas of Future Exploration".
+- Remove all bullet-point research outlines currently displayed under the Poe section.
+- Do not label the three Dupin stories as a formally titled trilogy. "The Dupin stories" is the preferred wording.
+- Do not claim that ১৮.৯ হার্জ reproduces Poe's plots, characters or specific techniques.
+- Keep the distinction between literary influence and imitation.
+- Preserve the Bengali title **১৮.৯ হার্জ** exactly.
+
+---
+
+# 6. PERSONAL REFLECTION — ENGLISH-ONLY VERSION
+
+The existing essay titled:
+
+**Somewhere Between Connection and Withdrawal**
+
+must remain a personal reflection, but its presentation should not make it look like an account of romantic desperation or a plea for sympathy.
+
+Use this editorial framing:
+
+## The Imperfect Business of Being Human
+
+*Somewhere Between Connection and Withdrawal*
+
+An occasional examination of contradiction, perception, social distance, curiosity, attachment and the unfinished ideas we carry about ourselves.
+
+The complete essay below must be published in English only.
+
+**Important:** Translate the Bengali sentences into natural English while preserving the meaning, emotional register, paragraph order, first-person perspective and original intent. Keep every existing English sentence. Do not summarise or omit any part. Do not introduce new interpretations.
+
+### Complete essay
+
+With each passing day, I'm finding myself more disappointed in people. And yes, I've probably been a disappointment to someone too, perhaps to someone I've spoken to only once in this little life of mine.
+
+Yes, perhaps this is what I'm trying to say... The less we know about our surroundings, the less we realise how little we actually know about people. And the more we get to know them, the more complicated everything becomes.
+
+I've done bad things as well as good ones. I've been cold, but I've also been kind and empathetic. I've failed to understand people, and perhaps I've been misunderstood too. I don't think I'm an exception to any of this.
+
+Our brains never stop processing, and our thoughts keep shifting. Sometimes I feel like I don't want to talk to anyone anymore. Just withdraw and remain somewhere within myself, away from all the noise. And yet, somehow, I find myself talking to a complete stranger about something as specific as an IEM. Like that unexpected encounter with the guy I met on the street, who happened to be wearing one. Curiosity gets the better of me, I suppose. And somehow, I find myself talking to people again.
+
+But I always feel like I'm carrying something that has no name. Something that was once granted to me, yet somehow snatched and stripped away. I don't know what it is. I don't even know whether I can explain it properly.
+
+There's a photograph in my gallery. A little stick figure searching for something inside a fridge. The caption says, "There's nothing in the fridge that can fill the void."
+
+It's been a long way, somewhere between craving genuine connections, exclusivity, intimacy and companionship, and slowly drifting away from the so-called social circus. Sometimes I wonder whether I'm looking for a person, a feeling, or simply a place where I don't have to keep explaining myself.
+
+I often see a figure without any facial structure. I only know her name. "Duti" or "Dyuti"? I don't know. It's been many years now. It still happens, though not as often as it used to. Somehow, medications have helped, but not completely. She's the one who has seen me fail and succeed. She's the one who has ever loved me "platonically".
+
+She once told me that every person is in the process of making themselves better. No one is perfect, and no one can be completely compatible with someone else. There will always be slight flaws, mismatches, arguments, and things we might never fully understand about each other. But we've got to work through them with honest and healthy communication.
+
+Yet, we keep craving that rebellious thing called love.
+
+Some love the idea of being loved, some genuinely love someone, and some manage to experience both. Maybe the distinction isn't always that simple either.
+
+Once, I saw myself resting my head on her lap, and she asked me what I wanted to be.
+
+I didn't say that I wanted to become a better and more experienced engineer, or a more intelligent person. I told her I wanted to be a good father.
+
+Not because I want to impose my unfinished ideas upon someone. Not because I want to take control or decide what another person should become. But because I want to be her first teacher. I want her to question me about everything around her. And if I don't know the answer, we'll search for it together.
+
+I don't want to have all the answers. I just want her to know that not having an answer isn't something to be ashamed of.
+
+Perhaps that's one of the silliest ambitions I've ever had. Or perhaps it's the one thing I've been most certain about.
+
+But the question remains.
+
+Who can I share these silly ambitions with?
+
+Who can I finally call my home?
+
+© তুহিন'২৬
+
+### Presentation requirements
+
+- There must be no Bengali text anywhere inside the essay except the copyright signature `© তুহিন'২৬`, which should also be rendered in English as `© Tuhin '26` for this English-only version.
+- The title must be **The Imperfect Business of Being Human**.
+- The subtitle must be **Somewhere Between Connection and Withdrawal**.
+- Do not remove the figure named Duti/Dyuti.
+- Do not diagnose, explain or reinterpret the figure.
+- Do not add a medical explanation or a mental-health disclaimer to the essay.
+- Do not turn the essay into a romance-only narrative.
+- Do not remove the engineering, curiosity, IEM encounter, fatherhood ambition, or philosophical reflection.
+- Preserve its first-person, imperfect, conversational quality.
+- Do not rewrite the prose into generic polished AI language.
+- Keep the final two questions, but present them as a quiet conclusion rather than oversized dramatic display typography.
+- Use restrained typography and natural paragraph spacing.
+
+The essay must be published as a complete personal reflection, not an unfinished draft.
+
+---
+
+# 7. CONTACT PAGE — POPULATE THE ACTUAL DETAILS
+
+The current contact page says:
+
+"This contact ledger stays deliberately quiet. Only details explicitly entered in src/content/contact.ts appear here."
+
+"Contact details will appear here once added by the owner."
+
+"Edit src/content/contact.ts to publish your preferred email address or public social profile links."
+
+Remove all three statements.
+
+Populate the actual contact data in `src/content/contact.ts` using the following details.
+
+## Contact
+
+**Email**
+
+tuhindas67@gmail.com
+
+Link: `mailto:tuhindas67@gmail.com`
+
+**Instagram**
+
+@gentleabsurdist_
+
+URL: `https://www.instagram.com/gentleabsurdist_/`
+
+**Facebook**
+
+Tuhin Das
+
+URL: `https://www.facebook.com/share/1DRzoMzVsU/`
+
+Implementation requirements:
+
+- Add these details to the actual contact data source, not just hardcoded into a visual component.
+- Make the email address clickable using a `mailto:` link.
+- Make Instagram and Facebook open their respective URLs.
+- Use external-link behaviour safely, including `rel="noopener noreferrer"` where appropriate.
+- Display the Instagram handle exactly as `@gentleabsurdist_`.
+- Display the Facebook label exactly as `Tuhin Das`.
+- Do not invent a phone number, physical address, business address or additional social profile.
+- Do not leave an empty contact state after adding these details.
+- Do not display the implementation instruction about `src/content/contact.ts` to visitors.
+
+The contact page should feel like a deliberate, quiet point of contact, not a database placeholder.
+
+---
+
+# 8. GLOBAL PLACEHOLDER AND UNFINISHED-CONTENT AUDIT
+
+Search the entire existing public-facing application, not just the sections mentioned above.
+
+Inspect all pages, components, navigation entries, content arrays, empty states, cards, metadata and footer elements.
+
+Search for phrases and variants including:
+
+- Notes will appear here
+- Add future
+- Future articles
+- Future writing
+- Planned essay
+- Proposed essay
+- Proposed subsection
+- Introductory editorial note only
+- Not yet written
+- Possible areas
+- More content coming
+- Content will appear
+- Edit src/content
+- Add content here
+- No entries yet
+- Coming soon
+- Placeholder
+- TODO
+- Lorem ipsum
+
+Do not blindly delete every occurrence from source code if it is an internal comment or legitimate developer instruction. The requirement is that no unfinished public-facing message, empty content card or implementation instruction appears in the launched website.
+
+For each empty section, make one of these decisions:
+
+A. If genuine content is supplied in this brief, publish it.
+
+B. If genuine content already exists elsewhere in the project, preserve and display it appropriately.
+
+C. If no genuine content exists, remove the public-facing section and its navigation entry until it is ready.
+
+Never manufacture content merely to make a page look populated.
+
+---
+
+# 9. CONTENT ARCHITECTURE AND DATA INTEGRITY
+
+Update the existing source files rather than introducing unnecessary new architecture.
+
+Relevant files include:
+
+- `src/content/engineering.ts`
+- `src/content/journal.ts`
+- `src/content/contact.ts`
+- Existing content files for Philosophy & Inquiry.
+- Existing content files for Literature & Personal Influences.
+- Existing personal reflection content.
+- The page components that render these sources.
+
+Requirements:
+
+- Follow the existing TypeScript interfaces and data conventions.
+- Do not duplicate the same article in multiple data sources.
+- Do not create unused content arrays.
+- Do not leave stale references to removed entries.
+- Remove empty navigation items.
+- Preserve all unrelated published content.
+- Keep all external book and publication links intact.
+- Preserve existing project information and its factual limitations.
+- Do not fabricate cover images, publication metadata, engineering results or reviews.
+- Keep the site extensible for future articles without exposing future-content instructions publicly.
+
+---
+
+# 10. VISUAL AND READING EXPERIENCE
+
+This is an editorial personal website, not a conventional corporate portfolio.
+
+The content must be presented with the same care as the visual identity.
+
+Maintain:
+
+- Existing font families.
+- Existing font weights.
+- Existing font sizes.
+- Existing line heights.
+- Existing letter spacing.
+- Existing Bengali font configuration.
+- Existing PAPER/INK theme switching.
+- Existing responsive behaviour and visual identity.
+
+Improve only content presentation where necessary:
+
+- Long-form essays must have comfortable reading widths.
+- Paragraphs should have consistent vertical rhythm.
+- Bengali prose must render correctly without broken conjuncts or fallback-font inconsistencies.
+- The literary fragment should have enough breathing room without excessive blank space.
+- Article headings, subtitles, category labels and copyright lines should have a clear hierarchy.
+- Avoid oversized questions, unnecessary decorative labels, empty cards and repetitive metadata.
+- Keep the visual treatment editorial, restrained and intentional.
+
+Do not solve an editorial problem by adding more animation or decorative elements.
+
+---
+
+# 11. FINAL LAUNCH VERIFICATION
+
+After implementing everything:
+
+1. Run the existing build command.
+2. Run the available lint and type-check commands.
+3. Fix errors introduced by the changes.
+4. Check all routes and navigation entries.
+5. Check the PAPER and INK themes.
+6. Inspect desktop and mobile layouts.
+7. Confirm that the complete Bengali fragment renders correctly.
+8. Confirm that the personal reflection is entirely English.
+9. Confirm that the contact links work.
+10. Confirm that the political essay and Poe essay are displayed as complete articles.
+11. Confirm that the Technical Notes placeholder is gone.
+12. Confirm that no empty-state development instructions remain visible anywhere.
+13. Check browser console errors.
+14. Check for broken internal links, missing assets and empty content cards.
+
+Do not claim the website is launch-ready if the build fails or any of these checks remain incomplete.
+
+At the end, provide a concise implementation report containing:
+
+- Files changed.
+- Sections completed.
+- Sections removed from public display.
+- Content preserved.
+- Build, lint and type-check results.
+- Any remaining issues that genuinely prevent launch.
+
+Do not merely tell me what I should do. Implement the changes in the existing project.
+
+**The final result should look and read like a deliberately curated, finished personal website. A visitor should encounter published work, finished essays, meaningful projects and real contact details, never the backstage notes of a website that is still being assembled.**
+

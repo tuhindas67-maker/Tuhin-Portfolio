@@ -1,6 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
 import { ChapterPager } from '../components/ChapterPager';
-import { EmptyArchiveNotice } from '../components/EmptyArchiveNotice';
 import { CONTACT_DETAILS } from '../content/contact';
 
 interface ContactPageProps {
@@ -8,10 +7,6 @@ interface ContactPageProps {
 }
 
 export function ContactPage({ onNavigate }: ContactPageProps) {
-  const hasDirectContact =
-    Boolean(CONTACT_DETAILS.email) ||
-    Boolean(CONTACT_DETAILS.location) ||
-    CONTACT_DETAILS.profiles.length > 0;
 
   return (
     <div>
@@ -34,58 +29,50 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
           <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:items-start">
             <div className="border border-rule bg-bg p-7 sm:p-10 lg:col-span-7">
-              {hasDirectContact ? (
-                <dl className="divide-y divide-rule">
-                  {CONTACT_DETAILS.email && (
-                    <div className="py-6 first:pt-0">
-                      <dt className="font-mono text-xs text-muted">Email</dt>
-                      <dd className="mt-2">
-                        <a
-                          href={`mailto:${CONTACT_DETAILS.email}`}
-                          className="font-display text-3xl text-fg underline decoration-rule underline-offset-8 transition-colors hover:text-accent hover:decoration-accent"
-                        >
-                          {CONTACT_DETAILS.email}
-                        </a>
-                      </dd>
-                    </div>
-                  )}
+              <dl className="divide-y divide-rule">
+                {CONTACT_DETAILS.email && (
+                  <div className="py-6 first:pt-0">
+                    <dt className="font-mono text-xs text-muted">Email</dt>
+                    <dd className="mt-2">
+                      <a
+                        href={`mailto:${CONTACT_DETAILS.email}`}
+                        className="break-all font-display text-2xl text-fg underline decoration-rule underline-offset-8 transition-colors hover:text-accent hover:decoration-accent sm:text-3xl"
+                      >
+                        {CONTACT_DETAILS.email}
+                      </a>
+                    </dd>
+                  </div>
+                )}
 
-                  {CONTACT_DETAILS.location && (
-                    <div className="py-6">
-                      <dt className="font-mono text-xs text-muted">Location</dt>
-                      <dd className="mt-2 font-reading text-xl text-fg">
-                        {CONTACT_DETAILS.location}
-                      </dd>
-                    </div>
-                  )}
+                {CONTACT_DETAILS.location && (
+                  <div className="py-6">
+                    <dt className="font-mono text-xs text-muted">Location</dt>
+                    <dd className="mt-2 font-reading text-xl text-fg">
+                      {CONTACT_DETAILS.location}
+                    </dd>
+                  </div>
+                )}
 
-                  {CONTACT_DETAILS.profiles.map((profile) => (
-                    <div key={profile.label} className="py-6 last:pb-0">
-                      <dt className="font-mono text-xs text-muted">{profile.label}</dt>
-                      <dd className="mt-2">
-                        <a
-                          href={profile.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-[40px] items-center gap-1.5 font-display text-2xl text-fg underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-                        >
-                          <span>{profile.value}</span>
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                        {profile.note && (
-                          <p className="mt-1.5 text-xs text-muted">{profile.note}</p>
-                        )}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              ) : (
-                <EmptyArchiveNotice
-                  label="Direct Details"
-                  message="Contact details will appear here once added by the owner."
-                  guidance="Edit src/content/contact.ts to publish your preferred email address or public social profile links."
-                />
-              )}
+                {CONTACT_DETAILS.profiles.map((profile) => (
+                  <div key={profile.label} className="py-6 last:pb-0">
+                    <dt className="font-mono text-xs text-muted">{profile.label}</dt>
+                    <dd className="mt-2">
+                      <a
+                        href={profile.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[40px] max-w-full items-center gap-1.5 break-all font-display text-xl text-fg underline decoration-rule underline-offset-4 transition-colors hover:text-accent hover:decoration-accent sm:text-2xl"
+                      >
+                        <span>{profile.value}</span>
+                        <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      </a>
+                      {profile.note && (
+                        <p className="mt-1.5 text-xs text-muted">{profile.note}</p>
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
 
             <aside className="polarity-inverted bg-fg p-8 text-bg sm:p-10 lg:col-span-5">
@@ -96,7 +83,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 href={CONTACT_DETAILS.authorPlatform.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex min-h-[44px] items-center gap-2 font-display text-3xl underline decoration-bg/45 underline-offset-4 transition-opacity hover:opacity-80"
+                className="mt-5 inline-flex min-h-[44px] items-center gap-2 font-display text-2xl underline decoration-bg/45 underline-offset-4 transition-opacity hover:opacity-80 sm:text-3xl"
               >
                 <span>{CONTACT_DETAILS.authorPlatform.value}</span>
                 <ArrowUpRight className="h-5 w-5 shrink-0" aria-hidden="true" />

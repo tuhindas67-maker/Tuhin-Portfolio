@@ -60,6 +60,15 @@ export function ArticlePage({ article, onNavigate }: ArticlePageProps) {
               {paragraph}
             </p>
           ))}
+          {article.signature && (
+            <p
+              className={`pt-4 text-right text-sm text-muted ${
+                isBengali ? 'font-bengali' : 'font-mono text-xs'
+              }`}
+            >
+              {article.signature}
+            </p>
+          )}
         </div>
       </article>
       <ChapterPager currentId="writing" onNavigate={onNavigate} />

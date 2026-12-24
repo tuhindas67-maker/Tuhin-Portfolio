@@ -12,30 +12,25 @@ export function KikiMemorialPage({ onNavigate }: KikiMemorialPageProps) {
         {KIKI_MEMORIAL.label}
       </p>
 
-      {/* Quiet reserved photographic plinth (strictly authentic photograph only) */}
-      <div className="mt-14">
-        {KIKI_MEMORIAL.photoUrl ? (
-          <figure className="mx-auto max-w-sm border border-rule bg-surface p-3.5">
-            <img
-              src={KIKI_MEMORIAL.photoUrl}
-              alt={KIKI_MEMORIAL.photoAlt}
-              referrerPolicy="no-referrer"
-              className="aspect-[4/5] w-full object-cover"
-            />
-          </figure>
-        ) : (
-          <div
-            aria-label="Reserved space for a photograph of Kiki"
-            className="mx-auto max-w-[18rem] border border-rule bg-surface p-3.5"
-          >
-            <div className="flex aspect-[4/5] items-center justify-center border border-accent-rose/50 px-6 text-center">
-              <p className="font-reading text-sm italic text-muted">
-                A space reserved for Kiki’s photograph.
-              </p>
+      {KIKI_MEMORIAL.photoUrl && (
+        <figure className="mx-auto mt-14 max-w-3xl">
+          <div className="border border-rule bg-surface p-3 shadow-[0_18px_48px_-32px_rgba(0,0,0,0.28)] sm:p-5 md:p-6">
+            <div className="border border-accent-rose/45 bg-[#0F0E0E] p-1 sm:p-1.5">
+              <img
+                src={KIKI_MEMORIAL.photoUrl}
+                alt={KIKI_MEMORIAL.photoAlt}
+                width={1600}
+                height={1066}
+                referrerPolicy="no-referrer"
+                className="block aspect-[3/2] h-auto w-full object-contain"
+              />
             </div>
           </div>
-        )}
-      </div>
+          <figcaption className="mt-4 text-center font-mono text-[10.5px] tracking-[0.16em] text-muted">
+            August 13, 2023 · In Loving Memory
+          </figcaption>
+        </figure>
+      )}
 
       {/* Title & dates */}
       <header className="mt-14 border-b border-rule pb-12 text-center">

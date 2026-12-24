@@ -41,6 +41,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://aflowingabsurdist.pages.dev/writing/articles/nirbak</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://aflowingabsurdist.pages.dev/atelier</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>

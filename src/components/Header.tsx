@@ -187,7 +187,7 @@ export function Header({ currentPath, onNavigate, theme, onToggleTheme }: Header
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-rule bg-bg/92 backdrop-blur-sm transition-colors duration-200">
-        <div className="mx-auto flex h-[60px] max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-8 lg:h-16 lg:px-14">
+        <div className="mx-auto flex h-[60px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:gap-6 sm:px-8 lg:h-16 lg:px-14">
           {/* ZONE 1: Singular δS = 0 identity mark */}
           <a
             href="/"
@@ -242,7 +242,7 @@ export function Header({ currentPath, onNavigate, theme, onToggleTheme }: Header
               type="button"
               onClick={onToggleTheme}
               aria-label={`Switch theme. Current theme: ${theme === 'light' ? 'Paper' : 'Ink'}`}
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap font-mono text-[10px] tracking-[0.16em] text-muted transition-colors hover:text-fg"
+              className="inline-flex h-11 shrink-0 items-center gap-1 whitespace-nowrap font-mono text-[10px] tracking-[0.14em] text-muted transition-colors hover:text-fg sm:gap-1.5 sm:tracking-[0.16em]"
             >
               <span
                 className={
@@ -272,7 +272,7 @@ export function Header({ currentPath, onNavigate, theme, onToggleTheme }: Header
               onClick={() => setDirectoryOpen(true)}
               aria-expanded={directoryOpen}
               aria-controls="exhibition-directory"
-              className="inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap bg-fg px-4 font-mono text-[10.5px] tracking-[0.14em] text-bg transition-opacity hover:opacity-85"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap bg-fg px-3 font-mono text-[10.5px] tracking-[0.14em] text-bg transition-opacity hover:opacity-85 sm:gap-2 sm:px-4"
             >
               <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
               <span>INDEX</span>

@@ -4,6 +4,15 @@ export interface EngineeringDiscipline {
   title: string;
   equationLabel: string;
   equation: string;
+  secondaryEquation?: {
+    label: string;
+    equation: string;
+    note: string;
+    crossRef?: {
+      label: string;
+      href: string;
+    };
+  };
   note: string;
   topics: string[];
   highlightedGroup?: {
@@ -51,6 +60,15 @@ export const ENGINEERING_DISCIPLINES: EngineeringDiscipline[] = [
     title: 'Thermodynamics',
     equationLabel: 'First law (closed system) · Clausius inequality',
     equation: 'dU = δQ − δW   ·   ∮ δQ / T ≤ 0',
+    secondaryEquation: {
+      label: 'Clausius–Clapeyron equation (phase equilibrium)',
+      equation: 'dP / dT = L / (T · ΔV)',
+      note: 'Relates the slope of a phase-coexistence curve (pressure vs. temperature) to latent heat L and specific volume change ΔV across phase transitions.',
+      crossRef: {
+        label: 'Cross-reference: Physics, Cosmology & Time',
+        href: '/mind-meaning-absurd#collection-physics-time',
+      },
+    },
     note: 'Energy conversion, irreversibility, entropy, and the theoretical and practical cycles governing heat engines, refrigeration, and power systems.',
     topics: [
       'Zeroth law',

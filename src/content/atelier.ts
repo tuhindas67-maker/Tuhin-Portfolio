@@ -62,7 +62,7 @@ export const ATELIER = {
      * Keep set to an informational status until explicitly ready to sell.
      * Never create a fake checkout or claim pricing/inventory without owner input.
      */
-    availabilityStatus: 'Status maintained by founder — enquiries not yet open.',
+    availabilityStatus: 'Currently not open for public orders.',
     photoUrl: '',
     pyramid: [
       {

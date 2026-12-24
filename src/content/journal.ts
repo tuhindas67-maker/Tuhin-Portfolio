@@ -3,10 +3,11 @@ export interface ArticleEntry {
   title: string;
   subtitle?: string;
   language: 'English' | 'Bengali' | 'Bilingual';
-  category: 'Essay' | 'Poetry' | 'Reflection' | 'Literary Experiment';
+  category: 'Essay' | 'Poetry' | 'Reflection' | 'Literary Experiment' | 'Prose Fragment';
   publishedDate: string;
   excerpt: string;
   paragraphs: string[];
+  signature?: string;
   tags?: string[];
 }
 
@@ -19,13 +20,23 @@ export interface JournalEntry {
   paragraphs?: string[];
 }
 
-export const EMPTY_JOURNAL_MESSAGE = 'Notes will appear here as they are written.';
-
-/**
- * Genuine personal journal entries.
- * Do not invent years, dates, or interpretations.
- */
-export const FUTURE_ARTICLES: ArticleEntry[] = [];
+export const FUTURE_ARTICLES: ArticleEntry[] = [
+  {
+    slug: 'nirbak',
+    title: 'Nirbak',
+    language: 'Bengali',
+    category: 'Prose Fragment',
+    publishedDate: '2026',
+    excerpt:
+      'অতর্কিতেই বটের ছায়ার আস্তরণ খসে পড়ে, মৌনতার প্রতিবাদে স্বেচ্ছাচারিতার প্রলাপ তখন নিয়মমাফিক কড়া নাড়ে।',
+    paragraphs: [
+      'অতর্কিতেই বটের ছায়ার আস্তরণ খসে পড়ে, মৌনতার প্রতিবাদে স্বেচ্ছাচারিতার প্রলাপ তখন নিয়মমাফিক কড়া নাড়ে। প্রাচীন গির্জার ভেঙে যাওয়া স্তম্ভগুলোর গায়ে সময়ের আয়ুরেখা, রেখাগুলো আমরণ গেয়ে চলে এক অদ্ভুত গান।',
+      'সেই গানটার জন্ম এক বদ্ধ ঘরে, যেখানে শব্দের অনুরণন নিষেধ। তবু চিন্তার ঘেরাটোপে আটকে থাকা এক নিস্তেজ শরীরের মাথার ভেতর ফ্রয়েডীয় ভাবনাগুলো ঘুরে বেড়ায়। শহরের কোথাও, কোনও এক অচেনা মজলিসে একটা বাচ্চা মেয়ে অসম্ভব প্রেমের গান গেয়ে চলেছে। অন্য কোথাও এক যুবক সিগারেটের ধোঁয়া ছাড়তে ছাড়তে চলে যায়।',
+      'একাকিত্বের সাক্ষ্যপ্রমাণ দিতে মানুষ ভিড় করে এক দরজা থেকে আরেক দরজায়। চৌকাঠ পেরোলেই কোথাও বিদ্রূপের ইঙ্গিত, কোথাও ভিতরের ঘর থেকে ভেসে আসে ভায়োলিনের সুর। শতাব্দীপ্রাচীন ধ্রুবতারাও উন্মত্ত আকাশে দিক হারায়, শেষে মরীচিকার মতো মিলিয়ে যায়।',
+    ],
+    signature: '© তুহিন\'২৬',
+  },
+];
 export const JOURNAL_ENTRIES: JournalEntry[] = [
   {
     id: '29th-september',

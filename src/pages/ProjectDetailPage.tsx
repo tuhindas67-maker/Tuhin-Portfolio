@@ -377,7 +377,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
               <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
                 {project.methodology.wearModel.title}
               </p>
-              <p className="mt-4 font-mono text-2xl tracking-wide text-fg sm:text-3xl">
+              <p className="mt-4 overflow-x-auto font-mono text-2xl tracking-wide text-fg sm:text-3xl">
                 {project.methodology.wearModel.equation}
               </p>
               <p className="mt-1.5 text-xs text-muted">
@@ -556,7 +556,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
                 </ul>
                 <dl className="mt-4 divide-y divide-rule/70 border-y border-rule text-xs">
                   {project.reportedResults.heatPartition.map((part) => (
-                    <div key={part.sink} className="flex items-center justify-between py-2">
+                    <div key={part.sink} className="flex flex-wrap items-baseline justify-between gap-2 py-2">
                       <dt className="text-fg-soft">{part.sink}</dt>
                       <dd className="font-mono tabular-nums text-fg">{part.share}</dd>
                     </div>
@@ -694,7 +694,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
                 </h3>
                 <dl className="mt-4 divide-y divide-rule/70 border-y border-rule text-sm">
                   {project.reportedResults.optimisation.bestCase.map((entry) => (
-                    <div key={entry.parameter} className="flex items-center justify-between py-2.5">
+                    <div key={entry.parameter} className="flex flex-wrap items-baseline justify-between gap-2 py-2.5">
                       <dt className="text-fg-soft">{entry.parameter}</dt>
                       <dd className="font-mono tabular-nums text-fg">{entry.value}</dd>
                     </div>
@@ -718,7 +718,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
                   {project.reportedResults.empiricalEquations.map((eq) => (
                     <div key={eq.label} className="border-t border-rule/70 pt-3">
                       <p className="font-mono text-[10px] text-muted">{eq.label}</p>
-                      <p className="mt-1.5 font-mono text-base text-fg">{eq.equation}</p>
+                      <p className="mt-1.5 overflow-x-auto font-mono text-base text-fg">{eq.equation}</p>
                     </div>
                   ))}
                 </div>

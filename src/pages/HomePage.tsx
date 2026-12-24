@@ -448,14 +448,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="grid border-y border-rule sm:grid-cols-2">
               {[
                 {
-                  meta: 'Personal Reflection · Bilingual',
-                  title: 'Somewhere Between Connection and Withdrawal',
+                  meta: 'Essays & Reflections · English · Somewhere Between Connection and Withdrawal',
+                  title: 'The Imperfect Business of Being Human',
                   path: '/mind-meaning-absurd#somewhere-between-connection-and-withdrawal',
                 },
                 {
                   meta: 'Prose Fragment · Bengali',
-                  title: 'Untitled Fragment',
-                  path: '/writing#untitled-fragment',
+                  title: 'Nirbak',
+                  path: '/writing#nirbak',
                 },
                 {
                   meta: 'Dream Journal',

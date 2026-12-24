@@ -1,6 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
 import { ChapterPager } from '../components/ChapterPager';
-import { EmptyArchiveNotice } from '../components/EmptyArchiveNotice';
 import { ScrollReveal } from '../components/ScrollReveal';
 import { EMPLOYMENT } from '../content/biography';
 import {
@@ -172,7 +171,8 @@ export function EngineeringPage({ onNavigate }: EngineeringPageProps) {
             {ENGINEERING_DISCIPLINES.map((discipline, idx) => (
               <article
                 key={discipline.id}
-                className={`flex flex-col justify-between py-10 lg:p-10 xl:p-12 ${
+                id={discipline.id}
+                className={`flex scroll-mt-24 flex-col justify-between py-10 lg:p-10 xl:p-12 ${
                   idx % 2 === 0 ? 'lg:border-r lg:border-rule' : ''
                 } ${idx < 2 ? 'border-b border-rule' : idx === 2 ? 'border-b border-rule lg:border-b-0' : ''}`}
               >
@@ -190,11 +190,38 @@ export function EngineeringPage({ onNavigate }: EngineeringPageProps) {
                     {discipline.title}
                   </h2>
 
-                  <div className="mt-6 bg-surface-alt px-5 py-4">
+                  <div className="mt-6 overflow-x-auto bg-surface-alt px-5 py-4">
                     <p className="font-mono text-xs leading-relaxed text-fg sm:text-[13px]">
                       {discipline.equation}
                     </p>
                   </div>
+
+                  {discipline.secondaryEquation && (
+                    <div className="mt-3 overflow-x-auto border border-rule bg-surface px-5 py-4">
+                      <p className="font-mono text-[10px] text-muted">
+                        {discipline.secondaryEquation.label}
+                      </p>
+                      <p className="mt-1.5 font-mono text-xs leading-relaxed text-fg sm:text-[13px]">
+                        {discipline.secondaryEquation.equation}
+                      </p>
+                      <p className="mt-2 text-xs leading-relaxed text-fg-soft">
+                        {discipline.secondaryEquation.note}
+                      </p>
+                      {discipline.secondaryEquation.crossRef && (
+                        <a
+                          href={discipline.secondaryEquation.crossRef.href}
+                          onClick={(event) => {
+                            event.preventDefault();
+                            onNavigate(discipline.secondaryEquation!.crossRef!.href);
+                          }}
+                          className="mt-2.5 inline-flex min-h-[32px] items-center gap-1 font-mono text-[10.5px] text-accent underline decoration-rule underline-offset-4 transition-colors hover:decoration-accent"
+                        >
+                          <span>{discipline.secondaryEquation.crossRef.label}</span>
+                          <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  )}
 
                   <p className="mt-6 font-reading text-xl leading-relaxed text-fg-soft">
                     {discipline.note}
@@ -273,11 +300,10 @@ export function EngineeringPage({ onNavigate }: EngineeringPageProps) {
         </section>
       </ScrollReveal>
 
-      {/* Technical Notes Slot */}
-      <section className="border-t border-rule py-16">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-          <p className="mb-6 font-mono text-xs text-muted">Technical Notes</p>
-          {TECHNICAL_NOTES.length > 0 ? (
+      {TECHNICAL_NOTES.length > 0 && (
+        <section className="border-t border-rule py-16">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+            <p className="mb-6 font-mono text-xs text-muted">Technical Notes</p>
             <div className="divide-y divide-rule border-y border-rule">
               {TECHNICAL_NOTES.map((note) => (
                 <article key={note.index} className="py-6">
@@ -289,14 +315,9 @@ export function EngineeringPage({ onNavigate }: EngineeringPageProps) {
                 </article>
               ))}
             </div>
-          ) : (
-            <EmptyArchiveNotice
-              message="Notes will appear here as they are written."
-              guidance="Add future technical notes under TECHNICAL_NOTES in src/content/engineering.ts."
-            />
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
       <ChapterPager currentId="engineering" onNavigate={onNavigate} />
     </div>
