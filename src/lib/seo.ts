@@ -35,8 +35,7 @@ export function applySeo({ title, description, path, type = 'website', jsonLd }:
   setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
 
   const normalizedPath = path === '/' ? '/' : path;
-  const origin = typeof window !== 'undefined' ? window.location.origin : SITE_URL;
-  const canonicalUrl = `${origin}${normalizedPath}`;
+  const canonicalUrl = `${SITE_URL}${normalizedPath}`;
 
   setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
   setMetaTag('meta[name="twitter:url"]', 'name', 'twitter:url', canonicalUrl);
