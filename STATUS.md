@@ -34,7 +34,14 @@
   - `WhatsApp_Image_2026-12-22_at_10.04.33_AM_c1aa1c68.jpeg` → ১১:০৩ (`11-03`)
   - `WhatsApp_Image_2026-12-25_at_3.13.11_AM_7d9ced92.jpeg` → Kiki: A Bond Unbroken (`kiki-a-bond-unbroken`)
 
-## Before Final Public Hosting Deployment
-- Remove the unused raw uploads inside `public/assets/aistudio/` (`FEM_tuhin_f9ca7975.pdf`, `Paste_December_22__2026_-_12_54AM_86ec50d2`, `Paste_December_25__2026_-_3_01AM_4789b4ad`). Keep the 5 book/manuscript cover image files and Kiki's memorial image.
-- Update `SITE_URL` in `src/content/site.ts`, `public/sitemap.xml`, and `public/robots.txt` with your final custom domain or `*.pages.dev` URL.
-- Optional future additions: real photograph for O⁶ Atelier (`src/content/atelier.ts`).
+## Launch Hardening Applied
+
+- Canonical site origin updated to the published URL `https://a-flowing-absurdist.ai.studio/` across the central site configuration, homepage canonical/OG metadata, JSON-LD, sitemap, and robots.txt.
+- Route-level canonical URLs now use the configured canonical origin rather than whichever host happens to serve the page.
+- Removed the academic roll / registration number from the public project metadata.
+- Darkened PAPER-theme secondary and muted text tokens to `#706A63`; this gives approximately 4.66:1 contrast against the `#F3EFE8` page background, meeting WCAG AA contrast for normal text.
+- Removed three unused raw uploads from the active public asset directory: the thesis PDF and the two internal AI Studio prompt / instruction files. All six actively used cover and memorial images remain intact.
+- README now distinguishes the currently published AI Studio URL from this GitHub source repository and documents Cloudflare Pages as an optional alternative rather than assuming it is the active host.
+
+**Important:** Removing files from the current branch does not erase copies already present in older public Git commits. A separate Git history rewrite would be required to purge those historical objects. Also, whether the live AI Studio deployment updates automatically from GitHub depends on its deployment connection; verify / republish through the active hosting workflow after merging these source changes.
+
