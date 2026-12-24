@@ -145,6 +145,7 @@ export function EngineeringPage({ onNavigate }: EngineeringPageProps) {
                         src={fig.src}
                         alt={fig.alt}
                         loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="max-h-full w-full object-contain"
                       />

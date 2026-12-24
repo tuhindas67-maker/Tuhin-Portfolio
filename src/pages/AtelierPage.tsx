@@ -20,6 +20,20 @@ export function AtelierPage({ onNavigate }: AtelierPageProps) {
           <p className="exhibit-rise font-mono text-xs tracking-[0.18em] text-accent">
             04 · The Scent Archive · Founder: {ATELIER.founder}
           </p>
+          {ATELIER.logoUrl && (
+            <div className="exhibit-rise-2 mx-auto mt-8 w-full max-w-[15rem] border border-rule bg-[#1B1B1B] p-1.5 shadow-[0_18px_40px_-28px_rgba(0,0,0,0.4)] sm:max-w-[18rem]">
+              <img
+                src={ATELIER.logoUrl}
+                alt={ATELIER.logoAlt}
+                width={1280}
+                height={868}
+                decoding="async"
+                fetchPriority="high"
+                referrerPolicy="no-referrer"
+                className="block aspect-[1280/868] h-auto w-full object-contain"
+              />
+            </div>
+          )}
           <h1 className="exhibit-rise-2 mx-auto mt-6 font-display text-5xl font-normal leading-none tracking-tight text-fg sm:text-6xl lg:text-[5rem]">
             {ATELIER.name}
           </h1>

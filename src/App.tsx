@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { FUTURE_ARTICLES } from './content/journal';
@@ -12,20 +12,47 @@ import { SITE_META, SITE_URL } from './content/site';
 import { getProjectBySlug } from './data/projects';
 import { normalizePath, parseRoute } from './lib/router';
 import { applySeo } from './lib/seo';
-import { AboutPage } from './pages/AboutPage';
-import { ArticlePage } from './pages/ArticlePage';
-import { AtelierPage } from './pages/AtelierPage';
-import { BeyondSyllabusPage } from './pages/BeyondSyllabusPage';
-import { BookDetailPage } from './pages/BookDetailPage';
-import { ContactPage } from './pages/ContactPage';
-import { EngineeringPage } from './pages/EngineeringPage';
 import { HomePage } from './pages/HomePage';
-import { InterestsJournalPage } from './pages/InterestsJournalPage';
-import { KikiMemorialPage } from './pages/KikiMemorialPage';
-import { MindMeaningPage } from './pages/MindMeaningPage';
-import { NotFoundPage } from './pages/NotFoundPage';
-import { ProjectDetailPage } from './pages/ProjectDetailPage';
-import { WritingPage } from './pages/WritingPage';
+
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })),
+);
+const ArticlePage = lazy(() =>
+  import('./pages/ArticlePage').then((m) => ({ default: m.ArticlePage })),
+);
+const AtelierPage = lazy(() =>
+  import('./pages/AtelierPage').then((m) => ({ default: m.AtelierPage })),
+);
+const BeyondSyllabusPage = lazy(() =>
+  import('./pages/BeyondSyllabusPage').then((m) => ({ default: m.BeyondSyllabusPage })),
+);
+const BookDetailPage = lazy(() =>
+  import('./pages/BookDetailPage').then((m) => ({ default: m.BookDetailPage })),
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })),
+);
+const EngineeringPage = lazy(() =>
+  import('./pages/EngineeringPage').then((m) => ({ default: m.EngineeringPage })),
+);
+const InterestsJournalPage = lazy(() =>
+  import('./pages/InterestsJournalPage').then((m) => ({ default: m.InterestsJournalPage })),
+);
+const KikiMemorialPage = lazy(() =>
+  import('./pages/KikiMemorialPage').then((m) => ({ default: m.KikiMemorialPage })),
+);
+const MindMeaningPage = lazy(() =>
+  import('./pages/MindMeaningPage').then((m) => ({ default: m.MindMeaningPage })),
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
+);
+const ProjectDetailPage = lazy(() =>
+  import('./pages/ProjectDetailPage').then((m) => ({ default: m.ProjectDetailPage })),
+);
+const WritingPage = lazy(() =>
+  import('./pages/WritingPage').then((m) => ({ default: m.WritingPage })),
+);
 
 function getInitialTheme(): 'light' | 'dark' {
   if (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) {
@@ -365,7 +392,9 @@ export default function App() {
       />
 
       <main id="main-content" key={currentPath} className="flex-1 chapter-enter">
-        {renderPage()}
+        <Suspense fallback={<div className="min-h-[60vh] bg-bg" aria-busy="true" />}>
+          {renderPage()}
+        </Suspense>
       </main>
 
       <Footer onNavigate={navigate} theme={theme} onToggleTheme={toggleTheme} />

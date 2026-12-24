@@ -131,6 +131,7 @@ export function BookDetailPage({ book, onNavigate }: BookDetailPageProps) {
                       src={item.coverImageUrl}
                       alt={`${item.title} — ${item.author}`}
                       loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-contain"
                     />

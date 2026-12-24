@@ -235,6 +235,7 @@ export function WritingPage({ onNavigate }: WritingPageProps) {
                         src={ms.coverImageUrl}
                         alt={`${ms.title} — ${ms.author}`}
                         loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="h-full w-full object-contain"
                       />

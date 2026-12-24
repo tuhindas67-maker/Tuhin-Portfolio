@@ -561,7 +561,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
         figureNumber: 'Figure 1.2',
         reportPage: 'Report p. 4 (PDF p. 13)',
         title: 'Finite Element Method — Conceptual Breakdown',
-        src: '/images/projects/fem-cbn/fig-1-2-fem-concept.png',
+        src: '/images/projects/fem-cbn/fig-1-2-fem-concept.webp',
         alt: 'Conceptual diagram breaking down Finite Element Method into Finite, Element, and Method',
         classification: 'Conceptual / Report Illustration',
         caption:
@@ -572,7 +572,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
         figureNumber: 'Figure 1.4',
         reportPage: 'Report p. 6 (PDF p. 15)',
         title: 'C-80° CBN Insert Geometry Parameters',
-        src: '/images/projects/fem-cbn/fig-1-4-cbn-geometry.png',
+        src: '/images/projects/fem-cbn/fig-1-4-cbn-geometry.webp',
         alt: 'Technical drawing showing geometric dimensions D1, D2, S1, T, Re, alpha1, and alpha2 of a C-80 degree CBN cutting insert',
         classification: 'Schematic from Submitted Report',
         caption:
@@ -594,7 +594,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
         figureNumber: 'Figure 1.9',
         reportPage: 'Report p. 19 (PDF p. 28)',
         title: 'Interrupted Cutting Illustration',
-        src: '/images/projects/fem-cbn/fig-1-9-interrupted-cutting.png',
+        src: '/images/projects/fem-cbn/fig-1-9-interrupted-cutting.webp',
         alt: 'Illustration of interrupted cutting using a broaching tool showing cyclic engagement between previous cut and current cut',
         classification: 'Conceptual / Report Illustration',
         caption:
@@ -605,7 +605,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
         figureNumber: 'Figure 3.1',
         reportPage: 'Report p. 30 (PDF p. 39)',
         title: 'Rake & Flank Faces with Invariable and Variable Chamfered Edges',
-        src: '/images/projects/fem-cbn/fig-3-1-chamfered-edge.png',
+        src: '/images/projects/fem-cbn/fig-3-1-chamfered-edge.webp',
         alt: 'Four-panel report figure showing rake face crater wear and flank face VBmax wear on invariable and variable chamfered tool edges with 200 micrometer scale bars',
         classification: 'Illustrative Figure Reproduced from Submitted Report',
         caption:
@@ -616,7 +616,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
         figureNumber: 'Figure 3.2',
         reportPage: 'Report p. 31 (PDF p. 40)',
         title: 'Plastic Strain & Temperature — CEL vs. Lagrangian Comparison',
-        src: '/images/projects/fem-cbn/fig-3-2-fem-formulation.png',
+        src: '/images/projects/fem-cbn/fig-3-2-fem-formulation.webp',
         alt: 'Four-panel FEM illustration comparing Coupled Eulerian-Lagrangian (CEL) and Lagrangian plastic strain and temperature distributions during chip formation',
         classification: 'Illustrative Figure Reproduced from Submitted Report',
         caption:
@@ -627,7 +627,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
         figureNumber: 'Figure 3.3',
         reportPage: 'Report p. 33 (PDF p. 42)',
         title: 'Geometrical Wear Indicators & Tool Face Mapping',
-        src: '/images/projects/fem-cbn/fig-3-3-thermo-mechanical.png',
+        src: '/images/projects/fem-cbn/fig-3-3-thermo-mechanical.webp',
         alt: 'Multi-panel reference figure defining ISO tool wear indicators KT, KB, KM, VB, and notch wear alongside rake and flank face wear mapping',
         classification: 'Illustrative Figure Reproduced from Submitted Report',
         caption:
@@ -638,7 +638,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
         figureNumber: 'Figure 3.4',
         reportPage: 'Report p. 33 (PDF p. 42)',
         title: 'Archard Sliding Contact Schematic',
-        src: '/images/projects/fem-cbn/fig-3-4-archard-wear.png',
+        src: '/images/projects/fem-cbn/fig-3-4-archard-wear.webp',
         alt: 'Two-panel contact mechanics diagram showing sliding direction, normal load P, indentation depth delta, radii RI and RII, and domain length',
         classification: 'Schematic from Submitted Report',
         caption:
@@ -649,7 +649,7 @@ export const ENGINEERING_PROJECTS: EngineeringProject[] = [
         figureNumber: 'Figure 3.5',
         reportPage: 'Report p. 34 (PDF p. 43)',
         title: 'Residual Stress-XX vs. Depth Below Machined Surface',
-        src: '/images/projects/fem-cbn/fig-3-5-stress-strain.png',
+        src: '/images/projects/fem-cbn/fig-3-5-stress-strain.webp',
         alt: 'Four-panel report plot showing subsurface residual Stress-XX in MPa versus depth from the machined surface for flank wear states VB=0.3 mm and VB=0.6 mm',
         classification: 'Illustrative Figure Reproduced from Submitted Report',
         caption:

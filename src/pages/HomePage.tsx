@@ -14,17 +14,17 @@ interface HomePageProps {
 
 const FEM_CONTACT_PLATES = [
   {
-    src: '/images/projects/fem-cbn/fig-3-3-thermo-mechanical.png',
+    src: '/images/projects/fem-cbn/fig-3-3-thermo-mechanical.webp',
     label: 'Fig. 3.3',
     alt: 'Coupled thermo-mechanical analysis figure from B.Tech report',
   },
   {
-    src: '/images/projects/fem-cbn/fig-3-4-archard-wear.png',
+    src: '/images/projects/fem-cbn/fig-3-4-archard-wear.webp',
     label: 'Fig. 3.4',
     alt: 'Archard wear formulation diagram from B.Tech report',
   },
   {
-    src: '/images/projects/fem-cbn/fig-3-5-stress-strain.png',
+    src: '/images/projects/fem-cbn/fig-3-5-stress-strain.webp',
     label: 'Fig. 3.5',
     alt: 'Stress-strain contour figure from B.Tech report',
   },
@@ -339,6 +339,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       src={plate.src}
                       alt={plate.alt}
                       loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className={`mx-auto w-full object-contain ${
                         idx === 0 ? 'max-h-64' : 'max-h-36'

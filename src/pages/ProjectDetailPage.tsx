@@ -761,6 +761,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
                     src={fig.src}
                     alt={fig.alt}
                     loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="mx-auto max-h-80 w-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.015]"
                   />
@@ -978,6 +979,7 @@ export function ProjectDetailPage({ project, onNavigate }: ProjectDetailPageProp
               <img
                 src={lightboxFigure.src}
                 alt={lightboxFigure.alt}
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="mx-auto max-h-[62vh] w-full object-contain"
               />

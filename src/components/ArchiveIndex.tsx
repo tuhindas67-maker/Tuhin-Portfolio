@@ -160,9 +160,10 @@ function StageVisual({
 
           <div className="my-6 flex flex-1 flex-col items-center justify-center">
             <img
-              src="/images/projects/fem-cbn/fig-3-2-fem-formulation.png"
+              src="/images/projects/fem-cbn/fig-3-2-fem-formulation.webp"
               alt="FEM material formulation comparison from B.Tech report"
               loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               className={`${compact ? 'max-h-44' : 'max-h-72'} w-full object-contain`}
             />
@@ -203,6 +204,7 @@ function StageVisual({
                     src={book.coverImageUrl}
                     alt={`${book.title} — ${book.author}`}
                     loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="aspect-[2/3] h-full w-full object-contain"
                   />

@@ -21,6 +21,8 @@ export function KikiMemorialPage({ onNavigate }: KikiMemorialPageProps) {
                 alt={KIKI_MEMORIAL.photoAlt}
                 width={1600}
                 height={1066}
+                decoding="async"
+                fetchPriority="high"
                 referrerPolicy="no-referrer"
                 className="block aspect-[3/2] h-auto w-full object-contain"
               />

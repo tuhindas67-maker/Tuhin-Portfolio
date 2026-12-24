@@ -14,6 +14,8 @@ export interface AtelierStudy {
 export const ATELIER = {
   name: 'O⁶ Atelier',
   founder: 'Tuhin Das',
+  logoUrl: '/assets/aistudio/WhatsApp_Image_2026-12-25_at_4.16.30_AM_da85c3f8.jpeg',
+  logoAlt: 'O⁶ Atelier crest logo',
   credo: ['NO COPYING.', 'NO NOISE.', 'NO SHORTCUTS.'] as const,
   credoLine: 'No copying. No noise. No shortcuts.',
   intro:

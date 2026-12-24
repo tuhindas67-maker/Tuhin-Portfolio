@@ -235,6 +235,7 @@ export function TypographicBookCover({
           src={book.coverImageUrl}
           alt={`${book.title} — ${book.author}`}
           loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
           className="h-full w-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025]"
         />
